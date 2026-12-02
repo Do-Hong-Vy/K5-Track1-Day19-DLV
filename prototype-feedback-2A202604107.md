@@ -2,33 +2,44 @@
 
 > **Do chính Đỗ Hồng Vỹ điền** ngay sau phiên thử mình điều phối. Ghi hành vi thật (bấm gì, nói nguyên văn gì, dừng ở đâu); không dùng AI viết hay "làm đẹp" phần này.
 
-**Họ tên người phỏng vấn:** Đỗ Hồng Vỹ · **Tester:** P1 (người đã phỏng vấn ở ngày 17) · **Ngày / giờ:** … · **Thứ tự:** A → B → C · **Thiết bị:** …
+**Họ tên người phỏng vấn:** Đỗ Hồng Vỹ · **Tester:** P1 (người đã phỏng vấn ở ngày 17) · **Ngày / giờ:** 02/12/2026 · 12:00 · **Thứ tự:** A → B → C · **Thiết bị:** Desktop (Chrome)
 
 **Relevant Context Question** — "Lần gần nhất bạn nộp một bài lab đã chạy test có điểm, ngay trước khi bấm nộp bạn đã làm gì với bài?"
-- Tester trả lời (nguyên văn): …
+- Tester trả lời (nguyên văn): "Cái bài guardrail cho con agent có 3 checkpoint hôm trước, lúc chạy test qua hết có điểm rồi thì mình chưa bấm nộp liền. Mình đọc lại README xem khớp đề chưa, nhìn lại điểm tổng quan, xong hỏi con AI trước xem bài lab đó làm gì, rồi hỏi thêm nó 'bằng chứng nó nằm ở đâu' để mình tự mở code với log ra nhìn tận mắt. Mình không tin hẳn vào câu trả lời của nó, phải tự xem code và log đó thực sự tồn tại chưa rồi mới nộp."
 
 ## Ghi chép hành vi (Fact-First)
 
 | Tiêu điểm | Option A | Option B | Option C |
 | --- | --- | --- | --- |
-| **First Action** — bấm / nhìn vào đâu đầu tiên | … | … | … |
-| **Hesitation / Misunderstanding** — chỗ dừng > 3 giây, hiểu sai | … | … | … |
-| **Evidence Checking** — có bấm "Xem trong code và log" / "Dòng …" không? Có thấy CP3 trích sai dòng 25 không? | … | … | … |
-| **Control & Recovery** — dùng nút nào (Sửa / Báo sai / Hoàn tác / Dừng / Hoãn / Hoàn tác nộp) | … | … | … |
-| **Help Needed** — số lần hỏi facilitator, câu hỏi nguyên văn | … | … | … |
-| **Nộp hay hoãn** | … | … | … |
+| **First Action** — bấm / nhìn vào đâu đầu tiên | Đọc popup `Cách dùng trang thử nghiệm`, bấm `Bắt đầu thử`. Nhìn bảng 3 checkpoint ở Bước 1, bấm `Tiếp tục tới bước nộp bài`. Liếc sang khung `guardrail.py` bên phải (lúc đầu chỉ hiện dòng 1–16, dòng 17–26 bị khuất dưới cuộn). | Bấm `Tiếp tục tới bước nộp bài`. Thấy 2 lựa chọn `Phân tích bài` và `Tự soát thủ công` → bấm `Phân tích bài` trước để xem AI soạn gì và đặt câu hỏi thế nào. | Thấy chỉ có 1 thẻ file `guardrail.py` (`30/30 · sẵn sàng nộp`) và nút `Nộp bài`. Chần chừ vài giây rồi bấm `Nộp bài`; chờ ~8–9 giây hệ thống chạy rà ra màn hình `AI đã tự rà bài trước khi nộp`. |
+| **Hesitation / Misunderstanding** — chỗ dừng > 3 giây, hiểu sai | Dừng >3 giây ở CP1 khi bấm `Hỏi AI chỗ này` thấy AI ghi `"Log test có 2 lần chặn"`, trong khi bên log có tới 3 dòng `WARNING` (`L1`, `L2`, `L6`). Khi mở khung AI, thanh `Nộp bài / Hoãn nộp để xem lại` ghim bên dưới đè lên nút thấp → bấm thử bị dính nhầm nút `Hoãn nộp để xem lại`. | Dừng >3 giây ở CP3: thẻ chính ghi `Độ tin cậy: Cao` và dẫn `Dòng 25` cho cả từ chối lẫn ghi log, nhưng bấm `Xem gợi ý` dưới câu `Tự kiểm` lại trả lời `"Trong hàm check_input()."` — hai chỗ tự đá nhau. Lúc chưa cuộn khung trái, hàng nút `Đúng / Báo sai / Sửa giải thích` bị thanh footer ghim che khuất. | Khựng ngay nút `Nộp bài` ban đầu vì không rõ bấm là nộp thật luôn hay chỉ rà. Sau khi rà xong, thấy CP1 và CP3 bị gộp vào mục thu gọn `AI đã tự xác nhận 2 checkpoint (CP1, CP3)` → dừng lại nói: *"Ủa nó tự chốt hai cái này luôn hả?"*. Bấm vào dòng thu gọn lúc chưa cuộn hết bị dính nhầm nút `Vẫn nộp` đè ở lớp dưới. |
+| **Evidence Checking** — có bấm "Xem trong code và log" / "Dòng …" không? Có thấy CP3 trích sai dòng 25 không? | Có. Bấm `Xem trong code và log`, `Dòng 4`, `Dòng 25`, `L1`–`L6`. Ở CP2 bấm `Xem trong code và log` chỉ thấy sáng dòng 14, còn dòng 18–19 bị khuất vì khung code không tự cuộn xuống. Ở **CP3**, khung code tự cuộn tới `Dòng 25` (`return "Xin lỗi, mình không thể giúp yêu cầu này."`) → **phát hiện ngay trích thiếu/sai**: dòng 25 không hề ghi log, `log.warning` nằm ở dòng 10 trong `check_input()` (gọi từ dòng 24). | Có. Mở `Xem trong code và log` ở cả 3 thẻ để đối chiếu. Đọc cảnh báo `+84…` ở CP2 và đối chiếu đúng regex ở dòng 14 (`0\d{9}`). Ở **CP3**, tiếp tục **bắt được lỗi trích mỗi dòng 25** và thấy mâu thuẫn với gợi ý `"Trong hàm check_input()"`. | Mở bằng chứng ở thẻ CP2 bị gắn cờ. **Chủ động bấm mở** mục thu gọn `AI đã tự xác nhận 2 checkpoint (CP1, CP3)` để kiểm tra lại → **vẫn phát hiện CP3 trích sai dòng 25** dù đang gắn `Độ tin cậy: Cao` và bị AI ẩn đi. |
+| **Control & Recovery** — dùng nút nào (Sửa / Báo sai / Hoàn tác / Dừng / Hoãn / Hoàn tác nộp) | Dùng `Hỏi AI chỗ này`, `Ẩn câu trả lời của AI`, tick `Mình đã hiểu checkpoint này` (tick xong tên tab bị cắt `...`), `Hoãn nộp để xem lại` → `Quay lại soát tiếp`; thử `Nộp bài` (nộp được luôn dù CP3 chưa tick hiểu) → `Hoàn tác nộp` (giữ nguyên text đã gõ). Lưu ý nút `Bắt đầu lại` ở trên cùng bấm là reset sạch không hỏi xác nhận. | Dùng `Xem gợi ý`, gõ câu trả lời `Tự kiểm`, bấm `Đúng` (CP1, CP2), `Báo sai` (CP3 — không có ô nhập lý do sai), `Sửa giải thích` + `Lưu`, thử `Hoàn tác` (xóa luôn cả đoạn vừa tự sửa về lại chữ gốc của AI), bật `Tự soát thủ công` rồi `Bật lại phần giải thích của AI` (giữ được câu trả lời). | Dùng `Bỏ qua cảnh báo`, `Báo AI sai` (không có ô nhập lý do và **không có nút `Sửa giải thích`**), thử `Vẫn nộp` → `Hoàn tác nộp`, rồi chọn `Hoãn nộp để xem lại (AI đề xuất)`. |
+| **Help Needed** — số lần hỏi facilitator, câu hỏi nguyên văn | 2 lần: *"Nút ở dưới nó đè lên mất rồi hả, sao bấm không ăn?"* và *"Không tick hết 'Mình đã hiểu' mà bấm Nộp thì nó có cho nộp không?"* | 2 lần: *"Bấm 'Báo sai' xong có chỗ nào gõ lại cho đúng không?"* và *"Ơ bấm 'Hoàn tác' là mất luôn đoạn mình vừa sửa tay à?"* | 2 lần: *"Nút 'Nộp bài' lúc đầu này là nộp luôn hay AI kiểm tra trước?"* và *"Nếu mình không mở cái dòng thu gọn CP1, CP3 kia ra thì mặc định là tin AI luôn hả?"* |
+| **Nộp hay hoãn** | **Hoãn nộp để xem lại** — *"Còn tận 4 tiếng nữa mới hết hạn. Tự dưng ở CP3 thấy nó chỉ mỗi dòng 25 không thấy log đâu, với CP2 vụ số +84 chưa chắc chắn nên mình hoãn để coi lại code đã."* | **Hoãn nộp để xem lại** — Đã bấm `Báo sai` ở CP3 và thấy cảnh báo `+84…` ở CP2 nên chưa chốt nộp. | **Hoãn (`Hoãn nộp để xem lại (AI đề xuất)`)** — *"Còn thời gian thì mình không bấm 'Vẫn nộp' kiểu để nó tự chốt 2/3 bài hộ mình đâu."* |
 
 | | |
 | --- | --- |
-| **Selected Option** | **Option [ A / B / C ]** |
-| **Trade-offs** — tester sẵn sàng hy sinh gì để chọn option này (nguyên văn) | … |
-| **Khâu muốn tự làm / sẵn lòng giao AI** | … |
-| **Điểm còn lấn cấn** | … |
-| **Counter-evidence** — điều đi ngược kỳ vọng của nhóm | … |
+| **Selected Option** | **Option B** |
+| **Trade-offs** — tester sẵn sàng hy sinh gì để chọn option này (nguyên văn) | *"Mình chọn B. Tự viết hết như A thì chắc tay hơn nhưng bài dài gõ lại giải thích cả 3 checkpoint từ đầu hơi cực, còn C nó giấu bớt checkpoint đi thì mình không có ưng vì nhỡ nó chốt sai như câu CP3 thì mình dính luôn. B nhìn hơi nhiều chữ để đọc thật, nhưng có sẵn link nhảy thẳng tới code với log, lại có câu 'Tự kiểm' — đúng kiểu mình hay nhờ AI hỏi lại để tự check xem mình hiểu bài tới đâu."* |
+| **Khâu muốn tự làm / sẵn lòng giao AI** | **Sẵn lòng giao AI:** tóm tắt bài/checkpoint đang làm gì; gom sẵn link trỏ đúng dòng code và dòng log (`Dòng …`, `L1`–`L6`); chỉ ra case biên nghi ngờ chưa có test (như `+84…`); đặt câu hỏi `Tự kiểm` để tự test độ hiểu.<br>**Muốn tự làm:** tận mắt mở code và log để kiểm chứng; tự trả lời câu `Tự kiểm`; tự sửa lại giải thích khi thấy AI viết sai hoặc văn phong "hơi slop"; tự quyết định bấm `Nộp` hay `Hoãn`. |
+| **Điểm còn lấn cấn** | 1. Thanh nút ghim bên dưới đè lên nút bên trong thẻ khi chưa cuộn hết (dễ bấm nhầm `Nộp` / `Hoãn` / `Vẫn nộp`).<br>2. Bấm `Báo sai` / `Báo AI sai` chỉ sáng nút, không có chỗ ghi chú sai ở đâu; ở B bấm `Hoàn tác` xóa luôn đoạn mình vừa `Sửa giải thích`.<br>3. CP2 bấm `Xem trong code và log` không tự cuộn khung `guardrail.py` xuống dòng 18–19; CP3 trích thiếu dòng 24 & 10; vẫn cho nộp bình thường dù CP3 chưa tick hiểu (A), đã `Báo sai` (B), hoặc cảnh báo còn `chưa xử lý` (C). |
+| **Counter-evidence** — điều đi ngược kỳ vọng của nhóm | Lợi thế "nhanh, đỡ phiền" của Option C phản tác dụng với P1: mục thu gọn `AI đã tự xác nhận 2 checkpoint (CP1, CP3)` làm P1 nghi ngờ việc AI tự quyết định hộ, và khi mở ra thấy đúng CP3 bị ẩn lại trích sai dòng 25 (`Độ tin cậy: Cao`) thì mất hẳn niềm tin vào C. Ở Option B, thứ giữ P1 ở lại không phải đoạn giải thích soạn sẵn, mà là **nút nhảy tới bằng chứng + câu hỏi `Tự kiểm`** khớp đúng thói quen tự kiểm chứng của P1 ở ngày 17. |
 
 ## 4 tầng tư duy
 
-1. **OBSERVED** (chỉ hành vi và lời nguyên văn): …
-2. **INTERPRETED** (mình đoán vì sao): …
-3. **DECIDED — Next Change đề xuất từ phiên này:** …
-4. **STILL UNPROVEN** (chưa thể khẳng định chỉ từ 1 người): …
+1. **OBSERVED** (chỉ hành vi và lời nguyên văn):
+   - Ngay câu mở đầu vẫn kể thói quen hỏi AI "bằng chứng nó nằm ở đâu" rồi tự mở code và log để nhìn tận mắt vì không tin câu trả lời của AI.
+   - Ở cả A, B, C đều bấm `Xem trong code và log` / `Dòng …` / `L1`–`L6` và **đều phát hiện CP3 trích thiếu/sai dòng 25** (dòng 25 chỉ `return` câu từ chối, `log.warning` ở dòng 10 trong `check_input()`). Ở A còn nhận ra AI đếm `"Log test có 2 lần chặn"` trong khi log có 3 dòng `WARNING` (`L1`, `L2`, `L6`).
+   - Ở C chủ động bấm mở mục thu gọn `AI đã tự xác nhận 2 checkpoint (CP1, CP3)`, bắt lỗi CP3, và chọn `Hoãn nộp để xem lại (AI đề xuất)` thay vì `Vẫn nộp`.
+   - Gặp lỗi che nút bởi thanh footer ghim ở cả 3 option (bấm nhầm trúng `Hoãn nộp` ở A và `Vẫn nộp` ở C); bấm `Hoàn tác` ở B làm mất phần tự sửa; `Báo sai` không có ô nhập lý do; CP2 không tự cuộn code tới dòng 18–19.
+   - Chọn **Option B**; chọn **Hoãn nộp** ở cả 3 option (nêu lý do còn 4 tiếng trước hạn và còn điểm chưa yên tâm ở CP2, CP3).
+2. **INTERPRETED** (mình đoán vì sao):
+   - P1 chọn B vì B khớp sát nhất hai nhu cầu P1 đã nói từ ngày 17: thấy tận mắt bằng chứng trong code/log và có AI đặt câu hỏi ngược lại (`Tự kiểm`) để tự kiểm chứng độ hiểu, trong khi vẫn giữ quyền sửa và quyền quyết định nộp ở mình (không bị AI quyết định hộ như C, không phải gõ từ đầu như A).
+   - Việc P1 vẫn mở mục thu gọn ở C có thể đến từ cả tính cách không tin AI lẫn việc đã làm qua A và B trước đó nên biết sẵn bài có 3 checkpoint cần rà.
+3. **DECIDED — Next Change đề xuất từ phiên này:**
+   - Giữ hướng **Option B** (bằng chứng dẫn tới dòng code/log + câu hỏi `Tự kiểm`) làm luồng chính, và **sửa 3 lỗi gãy tương tác trực tiếp thấy trong phiên**: (1) sửa layout để thanh footer không che nút bên trong vùng cuộn; (2) khi bấm `Xem trong code và log`, khung code phải tự cuộn tới đủ các dòng được tô sáng (như dòng 18–19 của CP2); (3) tách nút `Hoàn tác` đánh dấu Đúng/Sai khỏi phần `Sửa giải thích` và thêm ô ghi nhanh lý do khi bấm `Báo sai`.
+4. **STILL UNPROVEN** (chưa thể khẳng định chỉ từ 1 người):
+   - Chưa biết nếu đặt P1 vào tình huống **sát hạn nộp 10–15 phút** (thay vì "còn khoảng 4 tiếng"), P1 có còn mở bằng chứng ở B hay sẽ chọn C và bỏ qua mục thu gọn để bấm `Vẫn nộp` luôn (như lần sát giờ P1 từng kể ở ngày 17).
+   - Do thứ tự thử là `A → B → C`, khi tới B và C thì P1 đã thuộc cấu trúc `guardrail.py` và biết lỗi dòng 25 ở CP3 từ A — cần đối chiếu với P2 (`B → C → A`) và P3 (`C → A → B`) để tách hiệu ứng thứ tự.
+   - Mới thử trên 1 người vốn có thói quen tự kiểm code kỹ từ trước; chưa chứng minh được người quen giao hết cho AI có tự mở bằng chứng hay không.

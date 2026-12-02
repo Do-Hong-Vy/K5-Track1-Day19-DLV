@@ -2,7 +2,7 @@
 
 > Cả nhóm điền trong 20 phút sau 3 phiên thử, đặt 3 phiếu cạnh nhau: [Vỹ · P1](prototype-feedback-2A202604107.md) · [Dũng · P2](prototype-feedback-2A202603526.md) · [Linh · P3](prototype-feedback-2A202603845.md). Chỉ dùng dữ kiện có trong 3 phiếu.
 
-> ⚠ **Phiên bản prototype khác nhau giữa các phiên:** P1 test trên bản đầu (commit `e140972`). Trước phiên P2, P3, prototype được sửa 3 lỗi sau lượt thử nội bộ: (1) gợi ý câu tự kiểm CP3 ở option B từng nói thẳng "dòng 25 không ghi log" → lộ lỗi AI cài sẵn, nay chỉ còn "Trong hàm check_input()"; (2) dòng code/log dài bị cắt, nay tự xuống dòng; (3) nhãn L1–L6 nay bấm được. Khi so sánh việc phát hiện lỗi CP3 ở option B, ☐ ghi rõ P1 có bấm "Xem gợi ý" ở CP3 không.
+> ⚠ **Phiên bản prototype giữa các phiên:** P1 test trên bản giao diện mới (3 tab, hộp hướng dẫn, mỗi lúc một checkpoint — commit `e38b821`), theo các chi tiết trong phiếu của Vỹ. Sau phiên P1, sửa **2 lỗi kỹ thuật** P1 gặp trước khi P2, P3 test: (1) thanh nút Nộp / Hoãn ghim ở đáy đè lên nội dung khiến bấm nhầm — nay tách hẳn khỏi vùng cuộn; (2) bấm "Xem trong code và log" không cuộn đủ các dòng bằng chứng (CP2 dòng 18–19) — nay cuộn tới giữa nhóm dòng. **Cơ chế A/B/C không đổi.** Các phát hiện thiết kế khác của P1 (Báo sai không có ô lý do, Hoàn tác ở B xóa phần tự sửa, vẫn nộp được khi chưa tick / đã báo sai) **giữ nguyên** để xem P2, P3 có gặp lại không.
 
 ## Bảng tổng hợp
 

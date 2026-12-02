@@ -40,7 +40,7 @@ Cả 3 dùng chung bối cảnh, code/log mẫu và nhận định AI dựng s�
 
 | Phiên | Facilitator → Tester | Thứ tự | Phiếu ghi | Tóm tắt dữ kiện (người điều phối tự viết) |
 | --- | --- | --- | --- | --- |
-| 1 | Vỹ → P1 | A→B→C | [prototype-feedback-2A202604107.md](prototype-feedback-2A202604107.md) | … |
+| 1 | Vỹ → P1 | A→B→C | [prototype-feedback-2A202604107.md](prototype-feedback-2A202604107.md) | P1 mở bằng chứng ở cả A, B, C và phát hiện CP3 trích sai dòng 25 ở cả 3 (ở C phải tự mở mục "AI đã tự xác nhận"). Hoãn nộp ở cả 3 option. Chọn **B** vì có link nhảy tới code/log và câu Tự kiểm; không chọn C vì AI "giấu bớt checkpoint". Gãy tương tác: thanh nút đè nội dung (bấm nhầm), Báo sai không có ô lý do, Hoàn tác ở B xóa phần tự sửa. |
 | 2 | Dũng → P2 | B→C→A | [prototype-feedback-2A202603526.md](prototype-feedback-2A202603526.md) | … |
 | 3 | Linh → P3 | C→A→B | [prototype-feedback-2A202603845.md](prototype-feedback-2A202603845.md) | … |
 
@@ -74,7 +74,7 @@ ai-support-log.md                    # nhật ký dùng AI
 - [ ] README đủ 6 mục — còn mục 4, 5 do từng người điền
 - [ ] Bật GitHub Pages, mở link prototype bằng tab ẩn danh
 - [x] A/B/C dùng chung bối cảnh, dữ liệu mẫu, nhiệm vụ
-- [ ] 3 phiên thử với P1, P2, P3; mỗi người điền phiếu của mình — Vỹ ☐ · Dũng ☐ · Linh ☐
+- [ ] 3 phiên thử với P1, P2, P3; mỗi người điền phiếu của mình — Vỹ ✅ · Dũng ☐ · Linh ☐
 - [ ] group-feedback-synthesis.md có Pattern, Next Change, Still Unproven
 - [ ] ai-support-log.md đủ phần của cả 3 người
 - [ ] Mỗi thành viên dán link `https://github.com/Do-Hong-Vy/K5-Track1-Day19-DLV` vào **Lab Submission**
