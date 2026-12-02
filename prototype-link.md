@@ -28,6 +28,8 @@ Mở trực tiếp không cần mạng: nhấp đúp `prototype/index.html`, th�
 
 **Lỗi AI cố ý (giống nhau ở cả 3 option):** CP3 — AI nói "ghi log ở dòng 25", nhưng dòng 25 chỉ trả câu từ chối; log thật ở dòng 10. CP2 — AI tự báo độ tin Trung bình vì số dạng +84 không bị che.
 
+**Tab:** 3 phương án nằm ở 3 tab trên thanh tiêu đề, xếp theo `?order=` (ví dụ `?order=BCA` → tab B, C, A từ trái sang phải). Mỗi tab giữ trạng thái riêng — chuyển tab không mất dữ liệu; tab đã nộp/hoãn có dấu ✓. Tester nên thử lần lượt từ trái sang phải; nút "Sang phương án …" ở màn kết quả cũng dẫn theo đúng thứ tự.
+
 **Reset:** nút "↺ Bắt đầu lại" ở góc trên, luôn hiển thị.
 
 **Tự kiểm luồng:** `node prototype/flow-test.js` → in `FLOW_OK`.

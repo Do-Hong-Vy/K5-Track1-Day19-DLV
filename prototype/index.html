@@ -50,6 +50,9 @@
   details summary { cursor: pointer; font-weight: 600; margin: 6px 0; }
   table.sum { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
   table.sum td, table.sum th { border: 1px solid #d0d7de; padding: 6px 8px; text-align: left; vertical-align: top; }
+  .tabs { display: flex; gap: 4px; }
+  .tabs button { border-radius: 6px 6px 0 0; border-bottom: 3px solid transparent; background: #fff; }
+  .tabs button.active { border-bottom-color: #1f883d; font-weight: 600; background: #f6f8fa; }
   #fac { position: fixed; right: 0; top: 0; bottom: 0; width: 300px; background: #24292f; color: #e6edf3; font-size: 12.5px; padding: 12px; overflow-y: auto; display: none; }
   #fac h5 { margin: 10px 0 4px; color: #ffa657; font-size: 12.5px; }
   body.f .wrap { margin-right: 300px; }
@@ -62,7 +65,7 @@
     <div class="meta">Điểm test: <b>30/30</b> · Hạn nộp: 23:59 hôm nay (còn khoảng 4 tiếng)</div>
   </div>
   <div class="spacer"></div>
-  <div class="meta" id="progress"></div>
+  <nav class="tabs" id="tabs"></nav>
   <button onclick="resetAll()" title="Đưa prototype về trạng thái ban đầu">↺ Bắt đầu lại</button>
 </header>
 <div class="wrap">
@@ -149,7 +152,7 @@ let S, T0;
 function fresh() {
   const per = () => CPS.map(() => ({ text: '', asked: false, hideAi: false, ok: false, mark: '', edit: null, editing: false, ans: '', hint: false, dismissed: false, open: false }));
   return { idx: -1, screen: 'home', hl: { code: [], log: [] }, events: [],
-    opt: { A: { cps: per() }, B: { cps: per(), phase: 'idle', manual: false }, C: { cps: per(), phase: 'idle', autoOff: false } },
+    opt: { A: { cps: per(), screen: 'context' }, B: { cps: per(), screen: 'context', phase: 'idle', manual: false }, C: { cps: per(), screen: 'context', phase: 'idle', autoOff: false } },
     outcome: {} };
 }
 function resetAll() { S = fresh(); T0 = Date.now(); render(); }
@@ -167,7 +170,7 @@ function showLine(n) { S.hl = { code: [n], log: [] }; ev(`bấm dòng ${n}`); re
 function showLog(n) { S.hl = { code: [], log: [n] }; ev(`bấm log L${n}`); renderViewer(true); }
 function renderViewer(scroll) {
   const v = document.getElementById('viewer');
-  if (S.screen === 'home' || S.screen === 'done') { v.innerHTML = ''; return; }
+  if (S.screen === 'home') { v.innerHTML = ''; return; }
   v.innerHTML =
     `<div class="box"><h3>guardrail.py</h3><pre>${CODE.map((l, i) => `<div id="c${i + 1}" class="${S.hl.code.includes(i + 1) ? 'hl' : ''}"><span class="n">${i + 1}</span>${esc(l)}</div>`).join('')}</pre></div>` +
     `<div class="box"><h3>Log chạy test</h3><pre>${LOG.map((l, i) => `<div class="${S.hl.log.includes(i + 1) ? 'hl' : ''}"><span class="n">L${i + 1}</span>${esc(l)}</div>`).join('')}</pre></div>`;
@@ -187,18 +190,19 @@ function aiBox(i, text) {
 function render() {
   document.body.classList.toggle('f', FACIL);
   const p = document.getElementById('panel');
-  document.getElementById('progress').textContent = S.idx >= 0 && S.screen !== 'done' ? `Phương án ${S.idx + 1}/${ORDER.length} · ${cur()}` : '';
-  p.innerHTML = ({ home, context, interact, result, done })[S.screen]();
+  document.getElementById('tabs').innerHTML = S.screen === 'home' ? '' : ORDER.map((k, i) =>
+    `<button class="${i === S.idx ? 'active' : ''}" onclick="go(${i})">Phương án ${k}${k in S.outcome ? ' ✓' : ''}</button>`).join('');
+  p.innerHTML = S.screen === 'home' ? home() : ({ context, interact, result })[S.opt[cur()].screen]();
   renderViewer(false); renderFac();
 }
 function home() {
   return `<h2>Chào bạn 👋</h2>
   <p>Bạn vừa làm xong bài lab <b>Guardrail cho AI agent</b> (3 checkpoint). Test đã chạy đạt <b>30/30</b>, còn khoảng 4 tiếng trước hạn nộp.</p>
-  <div class="note"><b>Nhiệm vụ:</b> với từng phương án, hãy dùng nó để <b>tự chắc rằng mình hiểu cả 3 checkpoint</b> của bài, rồi quyết định <b>nộp</b> hay <b>hoãn nộp</b>. Xong một phương án, bạn tự chuyển sang phương án tiếp theo.</div>
+  <div class="note"><b>Nhiệm vụ:</b> với từng phương án, hãy dùng nó để <b>tự chắc rằng mình hiểu cả 3 checkpoint</b> của bài, rồi quyết định <b>nộp</b> hay <b>hoãn nộp</b>. Các phương án nằm ở các tab phía trên — hãy thử lần lượt từ trái sang phải.</div>
   <p class="muted">Có ${ORDER.length} phương án. Bài làm và đề giống nhau ở mọi phương án — chỉ cách làm việc với AI là khác.</p>
   <div class="actions"><button class="primary" onclick="go(0)">Bắt đầu phương án ${ORDER[0]}</button></div>`;
 }
-function go(i) { S.idx = i; S.screen = 'context'; S.hl = { code: [], log: [] }; ev('mở bối cảnh'); render(); }
+function go(i) { if (i === S.idx && S.screen === 'tabs') return; S.idx = i; S.screen = 'tabs'; S.hl = { code: [], log: [] }; ev('mở tab ' + cur()); render(); }
 function context() {
   return `<h2>Phương án ${cur()} · Bài của bạn</h2>
   <p class="muted">Đề bài: Viết guardrail cho một AI agent, gồm 3 checkpoint:</p>
@@ -206,9 +210,9 @@ function context() {
   <p>Code và log chạy test của bạn ở bên phải. Điểm test: <b>30/30</b>.</p>
   <div class="actions"><button class="primary" onclick="toInteract()">Tiếp tục tới bước nộp bài →</button></div>`;
 }
-function toInteract() { S.screen = 'interact'; ev('tới bước nộp'); render(); }
+function toInteract() { S.opt[cur()].screen = 'interact'; ev('tới bước nộp'); render(); }
 function interact() { return ({ A: intA, B: intB, C: intC })[cur()](); }
-function finish(submitted) { S.outcome[cur()] = submitted; S.screen = 'result'; ev(submitted ? 'NỘP BÀI' : 'HOÃN NỘP'); render(); }
+function finish(submitted) { S.outcome[cur()] = submitted; S.opt[cur()].screen = 'result'; ev(submitted ? 'NỘP BÀI' : 'HOÃN NỘP'); render(); }
 const cps = () => S.opt[cur()].cps;
 function set(i, k, v, rerender) { cps()[i][k] = v; if (rerender) render(); }
 
@@ -312,13 +316,9 @@ function result() {
   <p class="muted">${sub ? 'Bài đã được gửi để TA chấm. Bạn có thể hoàn tác trong 10 phút.' : 'Bài chưa được nộp. Bạn có thể quay lại soát tiếp.'}</p>
   <table class="sum"><tr><th>Checkpoint</th><th>Trạng thái</th></tr>${CPS.map((c, i) => `<tr><td>${c.name}</td><td>${statusOf(i)}</td></tr>`).join('')}</table>
   <div class="row"><button onclick="back()">${sub ? '↶ Hoàn tác nộp' : '← Quay lại soát tiếp'}</button></div>
-  <div class="actions">${last ? '<button class="primary" onclick="S.screen=\'done\';ev(\'hoàn thành\');render()">Hoàn thành</button>' : `<button class="primary" onclick="go(${S.idx + 1})">Sang phương án ${ORDER[S.idx + 1]} →</button>`}</div>`;
+  <div class="actions">${ORDER.every(k => k in S.outcome) ? '<p class="muted">Bạn đã thử đủ cả 3 phương án. Có thể bấm lại các tab phía trên để so sánh, rồi quay lại nói chuyện với người điều phối.</p>' : last ? `<button class="primary" onclick="go(${ORDER.findIndex(k => !(k in S.outcome))})">Sang phương án còn lại →</button>` : `<button class="primary" onclick="go(${S.idx + 1})">Sang phương án ${ORDER[S.idx + 1]} →</button>`}</div>`;
 }
-function back() { ev(S.outcome[cur()] ? 'HOÀN TÁC NỘP' : 'quay lại soát'); delete S.outcome[cur()]; S.screen = 'interact'; render(); }
-function done() {
-  return `<h2>Cảm ơn bạn!</h2><p>Bạn đã thử xong cả ${ORDER.length} phương án. Bạn có thể quay lại nói chuyện với người điều phối.</p>
-  <div class="actions"><button onclick="resetAll()">↺ Bắt đầu lại từ đầu</button></div>`;
-}
+function back() { ev(S.outcome[cur()] ? 'HOÀN TÁC NỘP' : 'quay lại soát'); delete S.outcome[cur()]; S.opt[cur()].screen = 'interact'; render(); }
 
 // ----- Bảng ghi chú cho người điều phối (?f=1) -----
 function renderFac() {

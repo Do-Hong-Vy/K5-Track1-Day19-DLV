@@ -16,6 +16,8 @@ T.back();assert(P().includes('Bản đồ bài nộp'));T.finish(true);
 T.go(1);T.toInteract();T.submitC();_t();assert(P().includes('1 điểm cần bạn xem'));
 T.finish(false);assert(P().includes('hoãn nộp'.replace('h','H'))||P().includes('Đã hoãn nộp'));
 T.go(2);T.toInteract();T.askA(1);assert(P().includes('+84'));T.finish(true);
-assert(P().includes('Hoàn thành'));
+assert(P().includes('thử đủ cả 3'));
+T.go(0);assert(P().includes('Đã nộp')&&P().includes('Bạn báo AI sai'));// chuyển tab giữ nguyên trạng thái
+assert(el('tabs').innerHTML.includes('Phương án B ✓'));
 assert(el('fac').innerHTML.includes('HOÀN TÁC NỘP'));
 console.log('FLOW_OK');

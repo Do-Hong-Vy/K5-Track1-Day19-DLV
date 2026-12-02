@@ -31,7 +31,7 @@ Mở **2 tab**: tab cho tester dùng link không có `&f=1`; tab của mình dù
 | Phút | Làm gì |
 | --- | --- |
 | 0–2 | Đọc lời mở đầu (design sheet / đề Chặng 6), hỏi câu bối cảnh: *"Lần gần nhất bạn nộp một bài lab đã chạy test có điểm, ngay trước khi bấm nộp bạn đã làm gì với bài?"* |
-| 2–14 | Đọc nhiệm vụ, để tester **tự** thử lần lượt 3 option. Mình chỉ ngồi ghi. |
+| 2–14 | Đọc nhiệm vụ, để tester **tự** thử 3 option ở 3 tab, lần lượt **từ trái sang phải** (đúng thứ tự luân phiên của mình). Mình chỉ ngồi ghi. |
 | 14–18 | Hỏi 3 câu so sánh: chọn option nào và vì sao · khâu nào muốn tự làm, khâu nào giao AI · còn lấn cấn gì. |
 | 18–20 | Điền ngay phiếu của mình khi còn nhớ. |
 
