@@ -190,8 +190,8 @@ function aiBox(i, text) {
 function render() {
   document.body.classList.toggle('f', FACIL);
   const p = document.getElementById('panel');
-  document.getElementById('tabs').innerHTML = S.screen === 'home' ? '' : ORDER.map((k, i) =>
-    `<button class="${i === S.idx ? 'active' : ''}" onclick="go(${i})">Phương án ${k}${k in S.outcome ? ' ✓' : ''}</button>`).join('');
+  document.getElementById('tabs').innerHTML = ORDER.map((k, i) =>
+    `<button class="${S.screen !== 'home' && i === S.idx ? 'active' : ''}" onclick="go(${i})">Phương án ${k}${k in S.outcome ? ' ✓' : ''}</button>`).join('');
   p.innerHTML = S.screen === 'home' ? home() : ({ context, interact, result })[S.opt[cur()].screen]();
   renderViewer(false); renderFac();
 }
