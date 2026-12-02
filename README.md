@@ -1,1 +1,80 @@
-# K5-Track1-Day19-DLV
+# K5 · Track 1 · Day 19 — Prototype & Test: Three Options, One Next Change
+
+Nhóm **DLV** — thành viên ở [TEAM.md](TEAM.md). Chi tiết thiết kế ở [three-option-design-sheet.md](three-option-design-sheet.md).
+
+## 1. Case của nhóm
+
+**Case 1 — AI Tutor: Chấm nhanh bài nộp**, giữ nguyên từ [ngày 17](https://github.com/Do-Hong-Vy/K5-Track1-Day17-DLV).
+
+## 2. Hypothesis Problem
+
+Khi **vừa chạy test đạt điểm cho một bài lab nhiều checkpoint mà phần lớn code có AI làm giúp, và chuẩn bị bấm nộp**, **học viên khóa AI Thực chiến** gặp khó khi **tự xác nhận mình hiểu và làm chủ từng checkpoint của bài trước khi nộp** bởi vì **giải thích của công cụ AI bên ngoài chung chung, không chỉ đúng vào code và log thật, nên họ không tin và phải tự dò lại bằng tay**, dẫn đến **mất thêm khoảng 25 phút tự kiểm, vẫn nộp khi "chưa làm chủ bài", và lúc sát hạn thì để AI quyết rồi nộp luôn không xem lại**.
+
+- **Bằng chứng ngày 17:** P1 — "mình không dựa vào câu trả lời của nó—tức là mình không tin vào nó, mình muốn tận mắt nhìn xem cái code và những cái log đó nó thực sự tồn tại chưa" (03:56). P3 — "Là Tết [test] đạt rồi nhưng mình chưa làm chủ bài."; kiểm tra mất "Khoảng 25 phút".
+- **Ẩn số buổi thử phải trả lời:** khi bằng chứng code/log đặt ngay cạnh nhận định AI, học viên có mở ra kiểm (và phát hiện AI trích sai) không; họ chấp nhận mức tự trị nào trước khi nộp.
+- Pain A ban đầu (không biết bài đạt chưa so với rubric) đã bị bác bỏ ở dạng ban đầu ngày 17; nhóm đi tiếp nhánh E + F trong cùng case.
+
+## 3. Three Solution Options
+
+Cả 3 dùng chung bối cảnh, code/log mẫu và nhận định AI dựng sẵn (CP3 cố ý trích sai dòng). Link: [prototype-link.md](prototype-link.md) · https://do-hong-vy.github.io/K5-Track1-Day19-DLV/prototype/
+
+| | Cơ chế | Ai quyết | Link |
+| --- | --- | --- | --- |
+| **A — Tự soát, hỏi AI khi cần** (tự trị thấp) | Học viên tự viết giải thích từng checkpoint; AI chỉ chỉ ra dòng code/log khi được hỏi | Người dẫn mọi bước | [?order=ABC](https://do-hong-vy.github.io/K5-Track1-Day19-DLV/prototype/?order=ABC) |
+| **B — Cùng AI rà từng checkpoint** (trung bình) | AI soạn "bản đồ bài nộp": giải thích + bằng chứng + độ tin cậy + câu tự kiểm; học viên duyệt Đúng / Báo sai / Sửa | AI soạn, người duyệt từng thẻ | [?order=BCA](https://do-hong-vy.github.io/K5-Track1-Day19-DLV/prototype/?order=BCA) |
+| **C — AI tự rà khi bấm nộp** (cao) | Bấm nộp → AI tự rà, tự xác nhận chỗ tin cao, chỉ chặn ở chỗ rủi ro và đề xuất hoãn | AI lọc, người chỉ quyết ở chỗ bị gắn cờ | [?order=CAB](https://do-hong-vy.github.io/K5-Track1-Day19-DLV/prototype/?order=CAB) |
+
+Ở cả 3 option AI **không** tự nộp, không sửa code, không chấm việc học viên hiểu bài; luôn có Dừng / Hoàn tác / Hoàn tác nộp. Bảng Human–AI Decision Table: [design sheet, Chặng 3](three-option-design-sheet.md#chặng-3--humanai-design-pass).
+
+## 4. Đóng góp của từng thành viên
+
+> Mỗi người **tự viết** đoạn của mình (không dùng AI viết thay): option phụ trách, phần đóng góp vào Decision Table, việc hỗ trợ đồng đội.
+
+**Đỗ Hồng Vỹ · 2A202604107 · Option A** — …
+
+**Tạ Tiến Dũng · 2A202603526 · Option B** — …
+
+**Nguyễn Thị Khánh Linh · 2A202603845 · Option C** — …
+
+## 5. Dữ liệu kiểm thử & Bài học
+
+| Phiên | Facilitator → Tester | Thứ tự | Phiếu ghi | Tóm tắt dữ kiện (người điều phối tự viết) |
+| --- | --- | --- | --- | --- |
+| 1 | Vỹ → P1 | A→B→C | [prototype-feedback-2A202604107.md](prototype-feedback-2A202604107.md) | … |
+| 2 | Dũng → P2 | B→C→A | [prototype-feedback-2A202603526.md](prototype-feedback-2A202603526.md) | … |
+| 3 | Linh → P3 | C→A→B | [prototype-feedback-2A202603845.md](prototype-feedback-2A202603845.md) | … |
+
+Bảng tổng hợp 3 phiên: [group-feedback-synthesis.md](group-feedback-synthesis.md)
+
+- **Next Change:** …
+- **Still Unproven:** …
+
+## 6. AI Support Log
+
+Chi tiết: [ai-support-log.md](ai-support-log.md). Tóm tắt: Vỹ dùng Claude để soạn nháp design sheet, sinh dữ liệu mẫu và viết code prototype + bài test luồng. Phiếu feedback, bảng tổng hợp, đóng góp cá nhân và bài học do từng thành viên tự viết. ☐ Dũng, Linh bổ sung phần của mình.
+
+## Cấu trúc repo
+
+```
+TEAM.md                              # thành viên, option phụ trách
+README.md                            # báo cáo nhóm (6 mục)
+three-option-design-sheet.md         # Chặng 1–5: hypothesis, 3 option, decision table, annotation, kịch bản test
+prototype-link.md                    # link A/B/C + thứ tự luân phiên
+prototype/index.html                 # micro-prototype A/B/C (một trang, không backend)
+prototype/flow-test.js               # node prototype/flow-test.js → FLOW_OK
+prototype-feedback-<MãHọcViên>.md    # phiếu ghi phiên thử, mỗi người một file
+group-feedback-synthesis.md          # tổng hợp 3 phiên + Next Change
+ai-support-log.md                    # nhật ký dùng AI
+```
+
+## Kiểm tra trước khi nộp (hạn 23:59 ngày 3/12)
+
+- [x] Repo đúng tên `K5-Track1-Day19-DLV`
+- [x] TEAM.md đủ họ tên và mã học viên
+- [ ] README đủ 6 mục — còn mục 4, 5 do từng người điền
+- [ ] Bật GitHub Pages, mở link prototype bằng tab ẩn danh
+- [x] A/B/C dùng chung bối cảnh, dữ liệu mẫu, nhiệm vụ
+- [ ] 3 phiên thử với P1, P2, P3; mỗi người điền phiếu của mình — Vỹ ☐ · Dũng ☐ · Linh ☐
+- [ ] group-feedback-synthesis.md có Pattern, Next Change, Still Unproven
+- [ ] ai-support-log.md đủ phần của cả 3 người
+- [ ] Mỗi thành viên dán link `https://github.com/Do-Hong-Vy/K5-Track1-Day19-DLV` vào **Lab Submission**
