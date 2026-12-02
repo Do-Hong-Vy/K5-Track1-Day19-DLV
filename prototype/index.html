@@ -25,12 +25,12 @@
     --mono: "JetBrains Mono", Consolas, "Courier New", monospace;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 16px/1.55 var(--sans); color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
+  body { margin: 0; height: 100vh; display: flex; flex-direction: column; overflow: hidden; font: 16px/1.55 var(--sans); color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
   svg.i { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
   /* Header + tabs */
-  header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; padding: 10px 24px; background: var(--surface); border-bottom: 1px solid var(--border); }
+  header { flex: none; z-index: 10; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; padding: 10px 24px; background: var(--surface); border-bottom: 1px solid var(--border); }
   .brand .title { font-weight: 600; font-size: 15px; }
   .brand .meta { color: var(--muted); font-size: 13px; }
   .brand .meta b { color: var(--submit); }
@@ -47,18 +47,23 @@
   .head-actions { display: flex; gap: 8px; }
 
   /* Layout */
-  .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; max-width: 1440px; margin: 0 auto; padding: 20px 24px 48px; align-items: start; }
-  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px; min-width: 0; }
-  .viewer { position: sticky; top: 92px; min-width: 0; display: grid; gap: 12px; }
-  @media (max-width: 1000px) { .wrap { grid-template-columns: 1fr; } .viewer { position: static; } .tabs { margin: 0; } }
+  .wrap { flex: 1; min-height: 0; width: 100%; max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; padding: 14px 24px 16px; }
+  .panel { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 22px 0; }
+  .panel > * { flex: none; }
+  .viewer { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+  .viewer .box { display: flex; flex-direction: column; min-height: 0; }
+  .viewer .box:first-child { flex: 1 1 0; }
+  .viewer .box:last-child { flex: 0 1 auto; max-height: 36%; }
+  .viewer pre { overflow-y: auto; }
+  @media (max-width: 1000px) { body { height: auto; overflow: auto; } .wrap { grid-template-columns: 1fr; } .panel { overflow: visible; } .tabs { margin: 0; } }
 
   /* Mechanism banner + stepper */
-  .mech { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); margin-bottom: 16px; }
+  .mech { display: flex; gap: 12px; align-items: center; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); margin-bottom: 10px; }
   .mech .ico { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); }
   .mech .ico svg.i { width: 18px; height: 18px; }
   .mech b { display: block; font-size: 15px; }
-  .mech p { margin: 2px 0 6px; color: var(--muted); font-size: 14px; }
-  .steps { display: flex; gap: 8px; list-style: none; padding: 0; margin: 0 0 18px; font-size: 13px; color: var(--subtle); }
+  .mech p { margin: 0; color: var(--muted); font-size: 14px; }
+  .steps { display: flex; gap: 8px; list-style: none; padding: 0; margin: 0 0 12px; font-size: 13px; color: var(--subtle); }
   .steps li { display: flex; align-items: center; gap: 6px; }
   .steps li + li::before { content: ""; width: 24px; height: 1px; background: var(--border-strong); margin-right: 2px; }
   .steps .n { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--border-strong); font-weight: 600; font-size: 12px; background: var(--surface); }
@@ -67,8 +72,8 @@
   .steps .done .n { background: var(--ok-bg); border-color: #86EFAC; color: var(--ok); }
 
   /* Content */
-  h2 { margin: 0 0 6px; font-size: 21px; line-height: 1.3; letter-spacing: -0.01em; }
-  h3 { margin: 18px 0 8px; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+  h2 { margin: 0 0 6px; font-size: 20px; line-height: 1.3; letter-spacing: -0.01em; }
+  h3 { margin: 4px 0 8px; font-size: 15px; display: flex; align-items: center; gap: 6px; }
   .lead { color: var(--muted); margin: 0 0 16px; font-size: 15px; }
   .note { display: flex; gap: 10px; padding: 10px 14px; border-radius: 8px; background: var(--sel-bg); border: 1px solid #BFDBFE; color: #1E3A8A; font-size: 14.5px; margin: 0 0 16px; }
   .note svg.i { margin-top: 3px; }
@@ -88,8 +93,10 @@
   .ev { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); margin-top: 8px; }
   .chip { font: 500 13px var(--sans); font-variant-numeric: tabular-nums; min-height: 30px; padding: 3px 9px; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); cursor: pointer; transition: border-color .15s, background .15s; }
   .chip:hover { border-color: var(--ai); background: #F5F7FF; }
+  .fld-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 10px 0 4px; }
+  .fld-row label.fld { margin: 0; }
   label.fld { display: block; font-size: 13px; font-weight: 500; color: var(--muted); margin: 10px 0 4px; }
-  textarea { width: 100%; font: inherit; font-size: 14.5px; padding: 8px 10px; border: 1px solid var(--border-strong); border-radius: 8px; min-height: 64px; resize: vertical; background: var(--surface); transition: border-color .15s; }
+  textarea { width: 100%; font: inherit; font-size: 14.5px; padding: 8px 10px; border: 1px solid var(--border-strong); border-radius: 8px; min-height: 50px; resize: vertical; background: var(--surface); transition: border-color .15s; }
   textarea:focus { border-color: var(--focus); outline: none; box-shadow: 0 0 0 3px #DBEAFE; }
   .check { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; cursor: pointer; min-height: 36px; }
   .check input { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; }
@@ -108,7 +115,17 @@
   .btn.on { background: var(--sel-bg); border-color: var(--sel-line); color: #1E40AF; }
   .btn.flag.on { background: var(--danger-bg); border-color: var(--danger-line); color: var(--danger); }
   .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
-  .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .actions { position: sticky; bottom: 0; z-index: 2; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: auto; padding: 12px 0 14px; background: var(--surface); border-top: 1px solid var(--border); }
+  .panel > .actions { margin-top: auto; }
+  .spacer { flex: 1 0 12px; }
+  .cpnav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0 0 10px; }
+  .cpnav button { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 10px; font: inherit; font-size: 13.5px; color: var(--muted); background: var(--surface); border: 1px solid var(--border-strong); border-radius: 8px; cursor: pointer; transition: border-color .15s, background .15s; }
+  .cpnav button:hover { background: var(--bg); }
+  .cpnav button[aria-selected="true"] { color: var(--text); font-weight: 600; border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+  .cpnav .cp { flex: none; }
+  .cpnav .nm { overflow: hidden; text-overflow: ellipsis; }
+  .cpnav button.ok svg.i { color: var(--ok); }
+  .cpnav button.bad svg.i { color: var(--danger); }
   .loading { display: flex; align-items: center; gap: 10px; padding: 16px; border: 1px dashed var(--border-strong); border-radius: var(--radius); margin-bottom: 12px; }
   .spinner { width: 16px; height: 16px; border: 2px solid var(--ai); border-right-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
@@ -129,7 +146,7 @@
   .box { background: var(--code-bg); border-radius: var(--radius); overflow: hidden; border: 1px solid #1E293B; }
   .box h3 { margin: 0; padding: 8px 14px; font: 500 12.5px var(--mono); color: #CBD5E1; background: var(--code-head); display: flex; align-items: center; gap: 8px; }
   .box h3 span { margin-left: auto; color: #86EFAC; }
-  pre { margin: 0; padding: 8px 0; font: 12.5px/1.6 var(--mono); color: var(--code-text); font-variant-ligatures: none; }
+  pre { margin: 0; padding: 6px 0; font: 12.5px/1.5 var(--mono); color: var(--code-text); font-variant-ligatures: none; }
   pre div { padding: 0 14px 0 46px; text-indent: -32px; white-space: pre-wrap; overflow-wrap: anywhere; transition: background .2s; }
   pre div span.n { display: inline-block; width: 32px; text-indent: 0; color: var(--code-num); user-select: none; }
   pre div.hl { background: rgba(250, 204, 21, .16); box-shadow: inset 3px 0 #FACC15; }
@@ -293,7 +310,7 @@ let S, T0;
 function fresh() {
   const per = () => CPS.map(() => ({ text: '', asked: false, hideAi: false, ok: false, mark: '', edit: null, editing: false, ans: '', hint: false, dismissed: false, open: false }));
   return { idx: 0, screen: 'tabs', hl: { code: [], log: [] }, events: [],
-    opt: { A: { cps: per(), screen: 'context' }, B: { cps: per(), screen: 'context', phase: 'idle', manual: false }, C: { cps: per(), screen: 'context', phase: 'idle', autoOff: false } },
+    opt: { A: { cps: per(), screen: 'context', cp: 0 }, B: { cps: per(), screen: 'context', cp: 0, phase: 'idle', manual: false }, C: { cps: per(), screen: 'context', phase: 'idle', autoOff: false } },
     outcome: {} };
 }
 function resetAll() { S = fresh(); T0 = Date.now(); ev('mở tab ' + cur()); render(); openGuide(); }
@@ -315,8 +332,10 @@ function renderViewer(scroll) {
   const v = document.getElementById('viewer');
   v.innerHTML =
     `<div class="box"><h3>${ic('file')} guardrail.py</h3><pre>${CODE.map((l, i) => `<div id="c${i + 1}" class="${S.hl.code.includes(i + 1) ? 'hl' : ''}"><span class="n">${i + 1}</span>${esc(l)}</div>`).join('')}</pre></div>` +
-    `<div class="box"><h3>${ic('terminal')} Log chạy test <span>6 passed · 30/30</span></h3><pre>${LOG.map((l, i) => `<div class="${S.hl.log.includes(i + 1) ? 'hl' : ''}"><span class="n">L${i + 1}</span>${esc(l)}</div>`).join('')}</pre></div>`;
-  if (scroll && S.hl.code[0]) document.getElementById('c' + S.hl.code[0]).scrollIntoView({ block: 'nearest' });
+    `<div class="box"><h3>${ic('terminal')} Log chạy test <span>6 passed · 30/30</span></h3><pre>${LOG.map((l, i) => `<div id="l${i + 1}" class="${S.hl.log.includes(i + 1) ? 'hl' : ''}"><span class="n">L${i + 1}</span>${esc(l)}</div>`).join('')}</pre></div>`;
+  if (!scroll) return;
+  if (S.hl.code[0]) document.getElementById('c' + S.hl.code[0]).scrollIntoView({ block: 'nearest' });
+  if (S.hl.log[0]) document.getElementById('l' + S.hl.log[0]).scrollIntoView({ block: 'nearest' });
 }
 function evidence(i) {
   const c = CPS[i];
@@ -346,7 +365,7 @@ function render() {
 }
 function banner() {
   const m = MECH[cur()];
-  return `<div class="mech"><span class="ico">${ic(m.icon)}</span><div><b>Phương án ${cur()} · ${m.tab}</b><p>${m.who}</p>${meter(m.level)}</div></div>`;
+  return `<div class="mech"><span class="ico">${ic(m.icon)}</span><div><b>Phương án ${cur()} · ${m.tab}</b><p>${m.who}</p></div></div>`;
 }
 function steps(scr) {
   const at = ['context', 'interact', 'result'].indexOf(scr);
@@ -366,20 +385,30 @@ function interact() { return ({ A: intA, B: intB, C: intC })[cur()](); }
 function finish(submitted) { S.outcome[cur()] = submitted; S.opt[cur()].screen = 'result'; ev(submitted ? 'NỘP BÀI' : 'HOÃN NỘP'); render(); }
 const cps = () => S.opt[cur()].cps;
 function set(i, k, v, rerender) { cps()[i][k] = v; if (rerender) render(); }
+const curCp = () => S.opt[cur()].cp;
+function setCp(i) { S.opt[cur()].cp = i; ev(`xem CP${i + 1}`); render(); }
+function cpNav() {
+  const k = cur(), at = curCp();
+  const st = i => { const s = cps()[i]; return k === 'A' ? (s.ok ? 'ok' : '') : s.mark; };
+  return `<div class="cpnav" role="tablist" aria-label="Checkpoint">${CPS.map((c, i) => { const t = st(i);
+    return `<button role="tab" aria-selected="${i === at}" class="${t}" onclick="setCp(${i})"><span class="cp">${c.id}</span><span class="nm" title="${c.name}">${c.name}</span>${t === 'ok' ? ic('check') : t === 'bad' ? ic('flag') : ''}</button>`; }).join('')}</div>`;
+}
+const cpNextBtn = () => curCp() < CPS.length - 1 ? `<button class="btn" onclick="setCp(${curCp() + 1})">Checkpoint tiếp theo ${ic('arrow')}</button>` : '';
 const decide = () => `<div class="actions"><button class="btn submit" onclick="finish(true)">${ic('send')}Nộp bài</button><button class="btn" onclick="finish(false)">${ic('pause')}Hoãn nộp để xem lại</button></div>`;
 
 // ----- Option A: người dẫn, AI chỉ trả lời khi được hỏi -----
 function intA() {
   return `<h2>Tự soát trước khi nộp</h2>
   <div class="note">${ic('info')}<span>Viết lại bằng lời của bạn phần code nào làm từng checkpoint. AI chỉ chỉ ra dòng code và log liên quan <b>khi bạn hỏi</b>. AI không chấm việc bạn hiểu bài và không nộp hộ.</span></div>
-  ${CPS.map((c, i) => { const s = cps()[i]; return `<div class="card">${cpHead(i)}<div class="req">${c.req}</div>
+  ${cpNav()}${[curCp()].map(i => { const c = CPS[i], s = cps()[i]; return `<div class="card">${cpHead(i)}<div class="req">${c.req}</div>
     <label class="fld" for="a${i}">Giải thích của bạn: phần code nào làm checkpoint này?</label>
     <textarea id="a${i}" oninput="set(${i},'text',this.value)">${esc(s.text)}</textarea>
     ${s.asked && !s.hideAi ? aiBox(i) + `<button class="btn sm" onclick="set(${i},'hideAi',true,1);ev('ẩn câu trả lời AI ${i + 1}')">Ẩn câu trả lời của AI</button>` : `<div class="row"><button class="btn sm" onclick="askA(${i})">${ic('spark')}Hỏi AI chỗ này</button></div>`}
     <div class="row"><label class="check"><input type="checkbox" ${s.ok ? 'checked' : ''} onchange="set(${i},'ok',this.checked);ev('tick ${i + 1}: '+this.checked)"> Mình đã hiểu checkpoint này</label></div></div>`; }).join('')}
+  <div class="row">${cpNextBtn()}</div>
   ${decide()}`;
 }
-function askA(i) { const s = cps()[i]; s.asked = true; s.hideAi = false; ev(`hỏi AI CP${i + 1}`); render(); }
+function askA(i) { S.opt.A.cp = i; const s = cps()[i]; s.asked = true; s.hideAi = false; ev(`hỏi AI CP${i + 1}`); render(); }
 
 // ----- Option B: AI soạn bản đồ bài nộp, người duyệt từng thẻ -----
 let timer;
@@ -401,25 +430,25 @@ function intB() {
   const done = cps().filter(s => s.mark).length;
   return `<h2>Bản đồ bài nộp</h2>
   <div class="note">${ic('info')}<span>Với mỗi thẻ: kiểm bằng chứng, trả lời câu tự kiểm, rồi đánh dấu <b>Đúng</b> hoặc <b>Báo sai</b>. Đã duyệt <b>${done}/3</b>.</span></div>
-  ${CPS.map((c, i) => { const s = cps()[i]; return `<div class="card">${cpHead(i)}
+  ${cpNav()}${[curCp()].map(i => { const c = CPS[i], s = cps()[i]; return `<div class="card">${cpHead(i)}
     ${s.editing ? `<label class="fld" for="e${i}">Sửa giải thích</label><textarea id="e${i}" oninput="set(${i},'edit',this.value)">${esc(s.edit ?? c.ai)}</textarea><div class="row"><button class="btn sm primary" onclick="set(${i},'editing',false,1);ev('lưu sửa CP${i + 1}')">Lưu</button></div>${evidence(i)}`
       : aiBox(i, s.edit ?? undefined) + (s.edit != null ? '<div class="muted">Bạn đã sửa phần giải thích này.</div>' : '')}
     <p class="q"><b>Tự kiểm:</b> ${esc(c.q)}</p>
-    <label class="fld" for="q${i}">Câu trả lời của bạn</label>
+    <div class="fld-row"><label class="fld" for="q${i}">Câu trả lời của bạn</label>${s.hint ? '' : `<button class="btn sm" onclick="set(${i},'hint',true,1);ev('xem gợi ý CP${i + 1}')">Xem gợi ý</button>`}</div>
     <textarea id="q${i}" oninput="set(${i},'ans',this.value)">${esc(s.ans)}</textarea>
-    <div class="row">${s.hint ? `<span class="hint">Gợi ý của AI: ${esc(c.hint)}</span>` : `<button class="btn sm" onclick="set(${i},'hint',true,1);ev('xem gợi ý CP${i + 1}')">Xem gợi ý</button>`}</div>
+    ${s.hint ? `<div class="row"><span class="hint">Gợi ý của AI: ${esc(c.hint)}</span></div>` : ''}
     <div class="row">
       <button class="btn sm ${s.mark === 'ok' ? 'on' : ''}" aria-pressed="${s.mark === 'ok'}" onclick="markB(${i},'ok')">${ic('check')}Đúng</button>
       <button class="btn sm flag ${s.mark === 'bad' ? 'on' : ''}" aria-pressed="${s.mark === 'bad'}" onclick="markB(${i},'bad')">${ic('flag')}Báo sai</button>
       ${s.editing ? '' : `<button class="btn sm" onclick="set(${i},'editing',true,1);ev('sửa CP${i + 1}')">${ic('pencil')}Sửa giải thích</button>`}
       ${s.edit != null || s.mark ? `<button class="btn sm" onclick="undoB(${i})">${ic('undo')}Hoàn tác</button>` : ''}
     </div></div>`; }).join('')}
-  <div class="row">${manualBtn}</div>
+  <div class="row">${cpNextBtn()}${manualBtn}</div>
   ${decide()}`;
 }
 function startB() { S.opt.B.phase = 'running'; ev('bấm Phân tích'); render(); timer = setTimeout(() => { S.opt.B.phase = 'ready'; ev('AI phân tích xong'); render(); }, 2200); }
 function stopB() { clearTimeout(timer); S.opt.B.phase = 'stopped'; ev('DỪNG phân tích'); render(); }
-function markB(i, m) { const s = cps()[i]; s.mark = s.mark === m ? '' : m; ev(`CP${i + 1}: ${m === 'ok' ? 'Đúng' : 'Báo sai'}`); render(); }
+function markB(i, m) { S.opt.B.cp = i; const s = cps()[i]; s.mark = s.mark === m ? '' : m; ev(`CP${i + 1}: ${m === 'ok' ? 'Đúng' : 'Báo sai'}`); render(); }
 function undoB(i) { const s = cps()[i]; s.edit = null; s.mark = ''; s.editing = false; ev(`hoàn tác CP${i + 1}`); render(); }
 
 // ----- Option C: AI tự rà khi bấm nộp, chỉ chặn ở chỗ rủi ro -----
