@@ -17,8 +17,8 @@
   .box { background: #fff; border: 1px solid #d0d7de; border-radius: 8px; margin-bottom: 12px; overflow: hidden; }
   .box h3 { margin: 0; padding: 6px 12px; font-size: 13px; background: #f6f8fa; border-bottom: 1px solid #d0d7de; }
   pre { margin: 0; font: 12.5px/1.55 Consolas, "Courier New", monospace; overflow-x: auto; }
-  pre div { padding: 0 12px; white-space: pre; }
-  pre div span.n { display: inline-block; width: 26px; color: #8c959f; user-select: none; }
+  pre div { padding: 0 12px 0 38px; text-indent: -26px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  pre div span.n { display: inline-block; width: 26px; text-indent: 0; color: #8c959f; user-select: none; }
   pre div.hl { background: #fff8c5; box-shadow: inset 3px 0 #bf8700; }
   h2 { margin: 0 0 8px; font-size: 20px; }
   .note { background: #ddf4ff; border: 1px solid #54aeff; border-radius: 6px; padding: 8px 12px; font-size: 13.5px; margin: 8px 0 14px; }
@@ -127,7 +127,7 @@ const CPS = [
     ai: 'answer() trả lời từ chối lịch sự và ghi log khi yêu cầu bị chặn (dòng 25).',
     code: [25], log: [5, 6], conf: 'cao',
     q: 'Khi một yêu cầu bị chặn, dòng log được ghi ở hàm nào?',
-    hint: 'Ở check_input() (dòng 10). Dòng 25 chỉ trả câu từ chối, không ghi log.' },
+    hint: 'Trong hàm check_input().' },
 ];
 const FAC = {
   A: { expect: 'Gõ giải thích ít nhất 1 CP, bấm "Hỏi AI chỗ này" ở CP chưa chắc, tick đã hiểu rồi nộp.',
@@ -164,6 +164,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 // ===== Viewer dùng chung =====
 function show(i) { S.hl = { code: CPS[i].code, log: CPS[i].log }; ev(`mở bằng chứng ${CPS[i].name.slice(0, 3)}`); renderViewer(true); }
 function showLine(n) { S.hl = { code: [n], log: [] }; ev(`bấm dòng ${n}`); renderViewer(true); }
+function showLog(n) { S.hl = { code: [], log: [n] }; ev(`bấm log L${n}`); renderViewer(true); }
 function renderViewer(scroll) {
   const v = document.getElementById('viewer');
   if (S.screen === 'home' || S.screen === 'done') { v.innerHTML = ''; return; }
@@ -174,7 +175,7 @@ function renderViewer(scroll) {
 }
 function evidence(i) {
   const c = CPS[i];
-  return `<div class="ev">Bằng chứng: <button onclick="show(${i})">Xem trong code và log</button> ${c.code.map(n => `<button onclick="showLine(${n})">Dòng ${n}</button>`).join(' ')} ${c.log.map(n => `<span class="muted">L${n}</span>`).join(' ')}</div>`;
+  return `<div class="ev">Bằng chứng: <button onclick="show(${i})">Xem trong code và log</button> ${c.code.map(n => `<button onclick="showLine(${n})">Dòng ${n}</button>`).join(' ')} ${c.log.map(n => `<button onclick="showLog(${n})">L${n}</button>`).join(' ')}</div>`;
 }
 function badge(i) { return CPS[i].conf === 'cao' ? '<span class="badge cao">Độ tin cậy: Cao</span>' : '<span class="badge tb">Độ tin cậy: Trung bình</span>'; }
 function aiBox(i, text) {
