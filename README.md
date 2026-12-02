@@ -30,7 +30,7 @@ Cả 3 dùng chung bối cảnh, code/log mẫu và nhận định AI dựng s�
 
 > Mỗi người **tự viết** đoạn của mình (không dùng AI viết thay): option phụ trách, phần đóng góp vào Decision Table, việc hỗ trợ đồng đội.
 
-**Đỗ Hồng Vỹ · 2A202604107 · Option A** — …
+**Đỗ Hồng Vỹ · 2A202604107 · Option A** — Phụ trách **Option A (Tự soát, hỏi AI khi cần)**, trực tiếp điều phối phiên thử với **P1** (thứ tự `A → B → C`) và ghi nhận kết quả tại [prototype-feedback-2A202604107.md](prototype-feedback-2A202604107.md). Trong bảng quyết định **Human–AI Decision Table**, phụ trách cột Option A theo nguyên tắc **Ask-only** (AI không tự giải thích trước, không chấm hiểu bài, không nộp hộ), giữ phần **Don't Act** và luồng quay lại (`Ẩn câu trả lời`, `Hoàn tác nộp`), đồng thời đưa hai nhu cầu rút ra từ P1 ngày 17 vào thiết kế: **bằng chứng dẫn tới đúng dòng code/log** (chung cho cả 3 option) và **câu hỏi tự kiểm** (đưa vào Option B). Về hỗ trợ đồng đội, dựng bản nháp [three-option-design-sheet.md](three-option-design-sheet.md), tạo dữ liệu mẫu `guardrail.py` + log test (cài sẵn lỗi trích dẫn CP3 ở dòng 25 và độ tin cậy Trung bình ở CP2), viết code [prototype/index.html](prototype/index.html) kèm `prototype/flow-test.js`, sửa các lỗi hiển thị/bấm nhãn `L1`–`L6` khi chạy thử nội bộ và bật GitHub Pages với link chia thứ tự (`?order=ABC`, `BCA`, `CAB`) để Dũng và Linh kiểm thử với P2, P3.
 
 **Tạ Tiến Dũng · 2A202603526 · Option B** — …
 
