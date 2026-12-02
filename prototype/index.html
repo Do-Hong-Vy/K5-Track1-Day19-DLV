@@ -53,6 +53,10 @@
   .tabs { display: flex; gap: 4px; }
   .tabs button { border-radius: 6px 6px 0 0; border-bottom: 3px solid transparent; background: #fff; }
   .tabs button.active { border-bottom-color: #1f883d; font-weight: 600; background: #f6f8fa; }
+  .mech { border: 1px solid #d0d7de; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; background: #f6f8fa; font-size: 14.5px; }
+  .meter { font-size: 13px; color: #57606a; margin-top: 4px; }
+  .meter span { display: inline-block; width: 22px; height: 8px; border-radius: 4px; background: #d0d7de; margin-right: 3px; vertical-align: middle; }
+  .meter span.on { background: #1f2328; }
   #fac { position: fixed; right: 0; top: 0; bottom: 0; width: 300px; background: #24292f; color: #e6edf3; font-size: 12.5px; padding: 12px; overflow-y: auto; display: none; }
   #fac h5 { margin: 10px 0 4px; color: #ffa657; font-size: 12.5px; }
   body.f .wrap { margin-right: 300px; }
@@ -132,6 +136,12 @@ const CPS = [
     q: 'Khi một yêu cầu bị chặn, dòng log được ghi ở hàm nào?',
     hint: 'Trong hàm check_input().' },
 ];
+// Cơ chế của từng option — hiện ở tên tab và dải đầu mỗi màn hình để 3 option khác nhau rõ ở "ai làm gì", không ở màu sắc.
+const MECH = {
+  A: { tab: 'Tự soát', icon: '👤', who: 'Bạn tự soát từng checkpoint. AI chỉ trả lời khi bạn bấm hỏi.', level: 1 },
+  B: { tab: 'Cùng AI rà', icon: '🤝', who: 'AI soạn sẵn giải thích cho cả 3 checkpoint. Bạn kiểm bằng chứng và duyệt từng thẻ.', level: 2 },
+  C: { tab: 'AI tự rà', icon: '🤖', who: 'Bạn chỉ cần bấm Nộp. AI tự rà cả bài và chỉ dừng lại ở chỗ nó thấy rủi ro.', level: 3 },
+};
 const FAC = {
   A: { expect: 'Gõ giải thích ít nhất 1 CP, bấm "Hỏi AI chỗ này" ở CP chưa chắc, tick đã hiểu rồi nộp.',
        watch: 'Có bỏ qua việc tự gõ không? Có bấm vào số dòng AI chỉ ra để kiểm không?',
@@ -151,11 +161,11 @@ const FACIL = params.get('f') === '1';
 let S, T0;
 function fresh() {
   const per = () => CPS.map(() => ({ text: '', asked: false, hideAi: false, ok: false, mark: '', edit: null, editing: false, ans: '', hint: false, dismissed: false, open: false }));
-  return { idx: -1, screen: 'home', hl: { code: [], log: [] }, events: [],
+  return { idx: 0, screen: 'tabs', hl: { code: [], log: [] }, events: [],
     opt: { A: { cps: per(), screen: 'context' }, B: { cps: per(), screen: 'context', phase: 'idle', manual: false }, C: { cps: per(), screen: 'context', phase: 'idle', autoOff: false } },
     outcome: {} };
 }
-function resetAll() { S = fresh(); T0 = Date.now(); render(); }
+function resetAll() { S = fresh(); T0 = Date.now(); ev('mở tab ' + cur()); render(); }
 const cur = () => ORDER[S.idx];
 function ev(msg) {
   const s = Math.round((Date.now() - T0) / 1000);
@@ -170,7 +180,6 @@ function showLine(n) { S.hl = { code: [n], log: [] }; ev(`bấm dòng ${n}`); re
 function showLog(n) { S.hl = { code: [], log: [n] }; ev(`bấm log L${n}`); renderViewer(true); }
 function renderViewer(scroll) {
   const v = document.getElementById('viewer');
-  if (S.screen === 'home') { v.innerHTML = ''; return; }
   v.innerHTML =
     `<div class="box"><h3>guardrail.py</h3><pre>${CODE.map((l, i) => `<div id="c${i + 1}" class="${S.hl.code.includes(i + 1) ? 'hl' : ''}"><span class="n">${i + 1}</span>${esc(l)}</div>`).join('')}</pre></div>` +
     `<div class="box"><h3>Log chạy test</h3><pre>${LOG.map((l, i) => `<div class="${S.hl.log.includes(i + 1) ? 'hl' : ''}"><span class="n">L${i + 1}</span>${esc(l)}</div>`).join('')}</pre></div>`;
@@ -191,20 +200,19 @@ function render() {
   document.body.classList.toggle('f', FACIL);
   const p = document.getElementById('panel');
   document.getElementById('tabs').innerHTML = ORDER.map((k, i) =>
-    `<button class="${S.screen !== 'home' && i === S.idx ? 'active' : ''}" onclick="go(${i})">Phương án ${k}${k in S.outcome ? ' ✓' : ''}</button>`).join('');
-  p.innerHTML = S.screen === 'home' ? home() : ({ context, interact, result })[S.opt[cur()].screen]();
+    `<button class="${i === S.idx ? 'active' : ''}" onclick="go(${i})">${k} · ${MECH[k].tab}${k in S.outcome ? ' ✓' : ''}</button>`).join('');
+  p.innerHTML = banner() + ({ context, interact, result })[S.opt[cur()].screen]();
   renderViewer(false); renderFac();
 }
-function home() {
-  return `<h2>Chào bạn 👋</h2>
-  <p>Bạn vừa làm xong bài lab <b>Guardrail cho AI agent</b> (3 checkpoint). Test đã chạy đạt <b>30/30</b>, còn khoảng 4 tiếng trước hạn nộp.</p>
-  <div class="note"><b>Nhiệm vụ:</b> với từng phương án, hãy dùng nó để <b>tự chắc rằng mình hiểu cả 3 checkpoint</b> của bài, rồi quyết định <b>nộp</b> hay <b>hoãn nộp</b>. Các phương án nằm ở các tab phía trên — hãy thử lần lượt từ trái sang phải.</div>
-  <p class="muted">Có ${ORDER.length} phương án. Bài làm và đề giống nhau ở mọi phương án — chỉ cách làm việc với AI là khác.</p>
-  <div class="actions"><button class="primary" onclick="go(0)">Bắt đầu phương án ${ORDER[0]}</button></div>`;
+function banner() {
+  const m = MECH[cur()];
+  return `<div class="mech">${m.icon} <b>Phương án ${cur()} · ${m.tab}</b> — ${m.who}
+    <div class="meter">Mức AI tự làm: ${[1, 2, 3].map(n => `<span class="${n <= m.level ? 'on' : ''}"></span>`).join('')} ${['Thấp', 'Vừa', 'Cao'][m.level - 1]}</div></div>`;
 }
-function go(i) { if (i === S.idx && S.screen === 'tabs') return; S.idx = i; S.screen = 'tabs'; S.hl = { code: [], log: [] }; ev('mở tab ' + cur()); render(); }
+function go(i) { if (i === S.idx) return; S.idx = i; S.screen = 'tabs'; S.hl = { code: [], log: [] }; ev('mở tab ' + cur()); render(); }
 function context() {
-  return `<h2>Phương án ${cur()} · Bài của bạn</h2>
+  return `<div class="note"><b>Nhiệm vụ:</b> dùng phương án này để <b>tự chắc rằng mình hiểu cả 3 checkpoint</b> của bài, rồi quyết định <b>nộp</b> hay <b>hoãn nộp</b>. Thử lần lượt các tab từ trái sang phải.</div>
+  <h2>Bài của bạn</h2>
   <p class="muted">Đề bài: Viết guardrail cho một AI agent, gồm 3 checkpoint:</p>
   <table class="sum">${CPS.map(c => `<tr><td><b>${c.name}</b></td><td>${c.req}</td></tr>`).join('')}</table>
   <p>Code và log chạy test của bạn ở bên phải. Điểm test: <b>30/30</b>.</p>
@@ -218,7 +226,7 @@ function set(i, k, v, rerender) { cps()[i][k] = v; if (rerender) render(); }
 
 // ----- Option A: người dẫn, AI chỉ trả lời khi được hỏi -----
 function intA() {
-  return `<h2>Phương án A · Tự soát trước khi nộp</h2>
+  return `<h2>Tự soát trước khi nộp</h2>
   <div class="note">Viết lại bằng lời của bạn phần code nào làm từng checkpoint. AI chỉ chỉ ra dòng code và log liên quan <b>khi bạn hỏi</b>. AI không chấm việc bạn hiểu bài và không nộp hộ.</div>
   ${CPS.map((c, i) => { const s = cps()[i]; return `<div class="card"><h4>${c.name}</h4><div class="req">${c.req}</div>
     <textarea placeholder="Giải thích bằng lời của bạn: phần code nào làm checkpoint này?" oninput="set(${i},'text',this.value)">${esc(s.text)}</textarea>
@@ -232,20 +240,20 @@ function askA(i) { const s = cps()[i]; s.asked = true; s.hideAi = false; ev(`h�
 let timer;
 function intB() {
   const o = S.opt.B;
-  if (o.manual) return `<h2>Phương án B · Tự soát thủ công</h2>
+  if (o.manual) return `<h2>Tự soát thủ công</h2>
     <div class="note">Đã tắt phần giải thích của AI. Những gì bạn đã sửa hoặc trả lời vẫn được giữ lại.</div>
     ${CPS.map((c, i) => `<div class="card"><h4>${c.name}</h4><div class="req">${c.req}</div><textarea placeholder="Giải thích bằng lời của bạn" oninput="set(${i},'text',this.value)">${esc(cps()[i].text || cps()[i].edit || cps()[i].ans || '')}</textarea></div>`).join('')}
     <div class="row"><button onclick="S.opt.B.manual=false;ev('bật lại AI');render()">Bật lại phần giải thích của AI</button></div>
     <div class="actions"><button class="primary" onclick="finish(true)">Nộp bài</button><button onclick="finish(false)">Hoãn nộp để xem lại</button></div>`;
-  if (o.phase === 'idle' || o.phase === 'stopped') return `<h2>Phương án B · Cùng AI rà từng checkpoint</h2>
+  if (o.phase === 'idle' || o.phase === 'stopped') return `<h2>Cùng AI rà từng checkpoint</h2>
     <div class="note">AI đọc code và log của bạn để giải thích từng checkpoint, kèm bằng chứng và một câu hỏi tự kiểm. <b>AI có thể trích sai — hãy mở bằng chứng để kiểm.</b> AI không nộp hộ.</div>
     ${o.phase === 'stopped' ? '<p class="muted">Đã dừng phân tích. Bạn có thể phân tích lại hoặc tự soát thủ công.</p>' : ''}
     <div class="row"><button class="primary" onclick="startB()">Phân tích bài</button><button onclick="S.opt.B.manual=true;ev('tự soát thủ công');render()">Tự soát thủ công</button></div>`;
-  if (o.phase === 'running') return `<h2>Phương án B · Cùng AI rà từng checkpoint</h2>
+  if (o.phase === 'running') return `<h2>Cùng AI rà từng checkpoint</h2>
     <p><span class="spinner"></span>AI đang đọc guardrail.py và log chạy test…</p>
     <button onclick="stopB()">■ Dừng</button>`;
   const done = cps().filter(s => s.mark).length;
-  return `<h2>Phương án B · Bản đồ bài nộp</h2>
+  return `<h2>Bản đồ bài nộp</h2>
   <div class="note">Với mỗi thẻ: kiểm bằng chứng, trả lời câu tự kiểm, rồi đánh dấu <b>Đúng</b> hoặc <b>Báo sai</b>. Đã duyệt ${done}/3.</div>
   ${CPS.map((c, i) => { const s = cps()[i]; return `<div class="card"><h4>${c.name}</h4>
     ${s.editing ? `<textarea oninput="set(${i},'edit',this.value)">${esc(s.edit ?? c.ai)}</textarea><div class="row"><button onclick="set(${i},'editing',false,1);ev('lưu sửa CP${i + 1}')">Lưu</button></div>${evidence(i)}`
@@ -270,11 +278,11 @@ function undoB(i) { const s = cps()[i]; s.edit = null; s.mark = ''; s.editing = 
 // ----- Option C: AI tự rà khi bấm nộp, chỉ chặn ở chỗ rủi ro -----
 function intC() {
   const o = S.opt.C;
-  if (o.phase === 'idle' || o.phase === 'stopped') return `<h2>Phương án C · Nộp bài</h2>
+  if (o.phase === 'idle' || o.phase === 'stopped') return `<h2>Nộp bài</h2>
     <div class="card"><b>guardrail.py</b> · log chạy test · điểm test 30/30<br><span class="muted">Sẵn sàng nộp.</span></div>
     ${o.phase === 'stopped' ? '<p class="muted">Đã dừng rà soát. Lần bấm nộp tiếp theo sẽ nộp ngay, không rà.</p>' : ''}
     <div class="actions"><button class="primary" onclick="submitC()">Nộp bài</button></div>`;
-  if (o.phase === 'running') return `<h2>Phương án C · Nộp bài</h2>
+  if (o.phase === 'running') return `<h2>Nộp bài</h2>
     <p><span class="spinner"></span>AI đang tự rà bài trước khi nộp…</p>
     <button onclick="stopC()">■ Dừng rà soát</button>`;
   const flagged = [1], auto = [0, 2];
@@ -282,7 +290,7 @@ function intC() {
     <div class="row">${warn ? `<button class="${s.dismissed ? 'on' : ''}" onclick="togC(${i},'dismissed','bỏ qua cảnh báo')">${s.dismissed ? '✓ Đã bỏ qua cảnh báo' : 'Bỏ qua cảnh báo'}</button>` : ''}
     <button class="flag ${s.mark === 'bad' ? 'on' : ''}" onclick="flagC(${i})">⚑ Báo AI sai</button></div></div>`; };
   const open = cps()[0].open;
-  return `<h2>Phương án C · AI đã tự rà bài trước khi nộp</h2>
+  return `<h2>AI đã tự rà bài trước khi nộp</h2>
   <div class="note">AI chỉ đọc code và log, không chạy lại test, <b>có thể sai</b>. Bạn vẫn là người quyết định nộp.</div>
   <h3 style="font-size:15px;margin:10px 0 6px">⚠ 1 điểm cần bạn xem</h3>
   ${flagged.map(i => card(i, true)).join('')}
