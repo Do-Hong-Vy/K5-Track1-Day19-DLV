@@ -18,6 +18,6 @@ T.finish(false);assert(P().includes('hoãn nộp'.replace('h','H'))||P().include
 T.go(2);T.toInteract();T.askA(1);assert(P().includes('+84'));T.finish(true);
 assert(P().includes('thử đủ cả 3'));
 T.go(0);assert(P().includes('Đã nộp')&&P().includes('Bạn báo AI sai'));// chuyển tab giữ nguyên trạng thái
-assert(el('tabs').innerHTML.includes('B · Cùng AI rà ✓'));
+assert(el('tabs').innerHTML.includes('B · Cùng AI rà (đã xong)'));
 assert(el('fac').innerHTML.includes('HOÀN TÁC NỘP'));
 console.log('FLOW_OK');

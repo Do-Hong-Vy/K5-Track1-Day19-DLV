@@ -4,81 +4,212 @@
 <meta charset="utf-8">
 <title>Nộp bài lab — prototype A/B/C (nhóm DLV)</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap&subset=vietnamese" rel="stylesheet">
 <style>
+  :root {
+    --bg: #F4F6F8; --surface: #FFFFFF; --text: #0F172A; --muted: #475569; --subtle: #64748B;
+    --border: #E2E8F0; --border-strong: #CBD5E1;
+    --primary: #0F172A; --primary-hover: #1E293B;
+    --submit: #15803D; --submit-hover: #166534;
+    --ai: #4338CA; --ai-bg: #EEF2FF;
+    --ok-bg: #F0FDF4; --ok: #166534;
+    --warn-bg: #FFFBEB; --warn: #92400E; --warn-line: #F59E0B;
+    --danger-bg: #FEF2F2; --danger: #B91C1C; --danger-line: #FCA5A5;
+    --sel-bg: #EFF6FF; --sel-line: #93C5FD;
+    --focus: #2563EB;
+    --code-bg: #0F172A; --code-head: #1E293B; --code-text: #E2E8F0; --code-num: #64748B;
+    --radius: 10px;
+    --sans: "IBM Plex Sans", system-ui, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 15px/1.5 system-ui, "Segoe UI", sans-serif; color: #1f2328; background: #f6f8fa; }
-  header { display: flex; align-items: center; gap: 16px; padding: 10px 20px; background: #fff; border-bottom: 1px solid #d0d7de; }
-  header .title { font-weight: 600; }
-  header .meta { color: #57606a; font-size: 13px; }
-  header .spacer { flex: 1; }
-  .wrap { display: flex; gap: 16px; padding: 16px 20px; align-items: flex-start; }
-  .panel { flex: 1 1 52%; background: #fff; border: 1px solid #d0d7de; border-radius: 8px; padding: 16px 20px; min-width: 0; }
-  .viewer { flex: 1 1 48%; position: sticky; top: 12px; min-width: 0; }
-  .box { background: #fff; border: 1px solid #d0d7de; border-radius: 8px; margin-bottom: 12px; overflow: hidden; }
-  .box h3 { margin: 0; padding: 6px 12px; font-size: 13px; background: #f6f8fa; border-bottom: 1px solid #d0d7de; }
-  pre { margin: 0; font: 12.5px/1.55 Consolas, "Courier New", monospace; overflow-x: auto; }
-  pre div { padding: 0 12px 0 38px; text-indent: -26px; white-space: pre-wrap; overflow-wrap: anywhere; }
-  pre div span.n { display: inline-block; width: 26px; text-indent: 0; color: #8c959f; user-select: none; }
-  pre div.hl { background: #fff8c5; box-shadow: inset 3px 0 #bf8700; }
-  h2 { margin: 0 0 8px; font-size: 20px; }
-  .note { background: #ddf4ff; border: 1px solid #54aeff; border-radius: 6px; padding: 8px 12px; font-size: 13.5px; margin: 8px 0 14px; }
-  .card { border: 1px solid #d0d7de; border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; }
-  .card.warn { border: 2px solid #d4a72c; background: #fffbea; }
-  .card h4 { margin: 0 0 4px; font-size: 15px; }
-  .req { color: #57606a; font-size: 13.5px; margin-bottom: 8px; }
-  .ai { background: #f6f8fa; border-left: 3px solid #8250df; padding: 8px 10px; margin: 8px 0; font-size: 14px; }
-  .ai .who { font-size: 12px; color: #8250df; font-weight: 600; }
-  .badge { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 10px; margin-left: 6px; }
-  .badge.cao { background: #dafbe1; color: #1a7f37; }
-  .badge.tb { background: #fff8c5; color: #9a6700; border: 1px solid #d4a72c; }
-  .why { font-size: 13px; color: #7d4e00; margin-top: 4px; }
-  .ev { font-size: 13px; margin-top: 6px; }
-  .ev button { font-size: 12.5px; padding: 1px 8px; }
-  button { font: inherit; padding: 6px 14px; border: 1px solid #d0d7de; border-radius: 6px; background: #f6f8fa; cursor: pointer; }
-  button:hover { background: #eef1f4; }
-  button.primary { background: #1f883d; border-color: #1a7f37; color: #fff; }
-  button.primary:hover { background: #1a7f37; }
-  button.on { background: #ddf4ff; border-color: #54aeff; }
-  button.flag.on { background: #ffebe9; border-color: #ff8182; }
-  textarea { width: 100%; font: inherit; font-size: 14px; padding: 6px 8px; border: 1px solid #d0d7de; border-radius: 6px; min-height: 52px; }
-  label { font-size: 14px; cursor: pointer; }
-  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
-  .actions { display: flex; gap: 10px; margin-top: 16px; padding-top: 12px; border-top: 1px solid #d0d7de; flex-wrap: wrap; }
-  .muted { color: #57606a; font-size: 13.5px; }
-  .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid #8250df; border-right-color: transparent; border-radius: 50%; animation: s 0.8s linear infinite; vertical-align: -2px; margin-right: 6px; }
-  @keyframes s { to { transform: rotate(360deg); } }
-  details summary { cursor: pointer; font-weight: 600; margin: 6px 0; }
-  table.sum { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
-  table.sum td, table.sum th { border: 1px solid #d0d7de; padding: 6px 8px; text-align: left; vertical-align: top; }
-  .tabs { display: flex; gap: 4px; }
-  .tabs button { border-radius: 6px 6px 0 0; border-bottom: 3px solid transparent; background: #fff; }
-  .tabs button.active { border-bottom-color: #1f883d; font-weight: 600; background: #f6f8fa; }
-  .mech { border: 1px solid #d0d7de; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; background: #f6f8fa; font-size: 14.5px; }
-  .meter { font-size: 13px; color: #57606a; margin-top: 4px; }
-  .meter span { display: inline-block; width: 22px; height: 8px; border-radius: 4px; background: #d0d7de; margin-right: 3px; vertical-align: middle; }
-  .meter span.on { background: #1f2328; }
-  #fac { position: fixed; right: 0; top: 0; bottom: 0; width: 300px; background: #24292f; color: #e6edf3; font-size: 12.5px; padding: 12px; overflow-y: auto; display: none; }
-  #fac h5 { margin: 10px 0 4px; color: #ffa657; font-size: 12.5px; }
-  body.f .wrap { margin-right: 300px; }
+  body { margin: 0; font: 16px/1.55 var(--sans); color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
+  svg.i { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  /* Header + tabs */
+  header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; padding: 10px 24px; background: var(--surface); border-bottom: 1px solid var(--border); }
+  .brand .title { font-weight: 600; font-size: 15px; }
+  .brand .meta { color: var(--muted); font-size: 13px; }
+  .brand .meta b { color: var(--submit); }
+  .tabs { display: flex; gap: 6px; margin: 0 auto; }
+  .tab { display: grid; gap: 4px; min-width: 150px; padding: 8px 14px; text-align: left; background: transparent; border: 1px solid transparent; border-radius: 8px; cursor: pointer; color: var(--muted); font: inherit; font-size: 14px; transition: background .15s, border-color .15s; }
+  .tab:hover { background: var(--bg); }
+  .tab[aria-selected="true"] { background: var(--bg); border-color: var(--border-strong); color: var(--text); box-shadow: inset 0 -3px 0 var(--primary); }
+  .tab .row1 { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+  .tab .done { color: var(--submit); margin-left: auto; }
+  .meter { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; color: var(--subtle); }
+  .meter i { width: 16px; height: 5px; border-radius: 3px; background: var(--border-strong); }
+  .meter i.on { background: var(--text); }
+  .meter em { font-style: normal; margin-left: 4px; }
+  .head-actions { display: flex; gap: 8px; }
+
+  /* Layout */
+  .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; max-width: 1440px; margin: 0 auto; padding: 20px 24px 48px; align-items: start; }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px; min-width: 0; }
+  .viewer { position: sticky; top: 92px; min-width: 0; display: grid; gap: 12px; }
+  @media (max-width: 1000px) { .wrap { grid-template-columns: 1fr; } .viewer { position: static; } .tabs { margin: 0; } }
+
+  /* Mechanism banner + stepper */
+  .mech { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); margin-bottom: 16px; }
+  .mech .ico { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); }
+  .mech .ico svg.i { width: 18px; height: 18px; }
+  .mech b { display: block; font-size: 15px; }
+  .mech p { margin: 2px 0 6px; color: var(--muted); font-size: 14px; }
+  .steps { display: flex; gap: 8px; list-style: none; padding: 0; margin: 0 0 18px; font-size: 13px; color: var(--subtle); }
+  .steps li { display: flex; align-items: center; gap: 6px; }
+  .steps li + li::before { content: ""; width: 24px; height: 1px; background: var(--border-strong); margin-right: 2px; }
+  .steps .n { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--border-strong); font-weight: 600; font-size: 12px; background: var(--surface); }
+  .steps .cur { color: var(--text); font-weight: 600; }
+  .steps .cur .n { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .steps .done .n { background: var(--ok-bg); border-color: #86EFAC; color: var(--ok); }
+
+  /* Content */
+  h2 { margin: 0 0 6px; font-size: 21px; line-height: 1.3; letter-spacing: -0.01em; }
+  h3 { margin: 18px 0 8px; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+  .lead { color: var(--muted); margin: 0 0 16px; font-size: 15px; }
+  .note { display: flex; gap: 10px; padding: 10px 14px; border-radius: 8px; background: var(--sel-bg); border: 1px solid #BFDBFE; color: #1E3A8A; font-size: 14.5px; margin: 0 0 16px; }
+  .note svg.i { margin-top: 3px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .card { border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 12px; background: var(--surface); }
+  .card.warn { background: var(--warn-bg); border-color: #FDE68A; box-shadow: inset 4px 0 0 var(--warn-line); }
+  .card h4 { margin: 0 0 2px; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+  .cp { font: 500 12px var(--mono); padding: 2px 6px; border-radius: 4px; background: var(--bg); border: 1px solid var(--border); color: var(--muted); }
+  .req { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
+  .ai { background: var(--ai-bg); border-radius: 8px; padding: 10px 12px; margin: 10px 0; font-size: 14.5px; }
+  .ai .who { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ai); font-weight: 600; margin-bottom: 4px; }
+  .badge { font-size: 12px; font-weight: 500; padding: 1px 8px; border-radius: 999px; border: 1px solid transparent; }
+  .badge.cao { background: var(--ok-bg); color: var(--ok); border-color: #BBF7D0; }
+  .badge.tb { background: var(--warn-bg); color: var(--warn); border-color: #FCD34D; }
+  .why { display: flex; gap: 6px; font-size: 13.5px; color: var(--warn); margin-top: 6px; }
+  .why svg.i { margin-top: 3px; }
+  .ev { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .chip { font: 500 13px var(--sans); font-variant-numeric: tabular-nums; min-height: 30px; padding: 3px 9px; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); cursor: pointer; transition: border-color .15s, background .15s; }
+  .chip:hover { border-color: var(--ai); background: #F5F7FF; }
+  label.fld { display: block; font-size: 13px; font-weight: 500; color: var(--muted); margin: 10px 0 4px; }
+  textarea { width: 100%; font: inherit; font-size: 14.5px; padding: 8px 10px; border: 1px solid var(--border-strong); border-radius: 8px; min-height: 64px; resize: vertical; background: var(--surface); transition: border-color .15s; }
+  textarea:focus { border-color: var(--focus); outline: none; box-shadow: 0 0 0 3px #DBEAFE; }
+  .check { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; cursor: pointer; min-height: 36px; }
+  .check input { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; }
+  .q { font-size: 14.5px; margin: 12px 0 0; }
+  .q b { font-weight: 600; }
+  .hint { font-size: 14px; color: var(--muted); background: var(--bg); border-radius: 6px; padding: 6px 10px; }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 14px; font: inherit; font-size: 14.5px; font-weight: 500; color: var(--text); background: var(--surface); border: 1px solid var(--border-strong); border-radius: 8px; cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
+  .btn:hover { background: var(--bg); }
+  .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn.primary:hover { background: var(--primary-hover); }
+  .btn.submit { background: var(--submit); border-color: var(--submit); color: #fff; }
+  .btn.submit:hover { background: var(--submit-hover); }
+  .btn.sm { min-height: 34px; padding: 5px 11px; font-size: 13.5px; }
+  .btn.on { background: var(--sel-bg); border-color: var(--sel-line); color: #1E40AF; }
+  .btn.flag.on { background: var(--danger-bg); border-color: var(--danger-line); color: var(--danger); }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .loading { display: flex; align-items: center; gap: 10px; padding: 16px; border: 1px dashed var(--border-strong); border-radius: var(--radius); margin-bottom: 12px; }
+  .spinner { width: 16px; height: 16px; border: 2px solid var(--ai); border-right-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  details { border: 1px solid var(--border); border-radius: var(--radius); padding: 4px 14px; margin-top: 12px; }
+  details summary { cursor: pointer; font-weight: 600; font-size: 15px; padding: 8px 0; display: flex; align-items: center; gap: 6px; color: var(--ok); }
+  details[open] { padding-bottom: 12px; }
+  details .card { margin-top: 4px; }
+  table.sum { border-collapse: collapse; width: 100%; font-size: 14.5px; margin: 8px 0 4px; }
+  table.sum td, table.sum th { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; vertical-align: top; }
+  table.sum th { font-size: 13px; color: var(--muted); font-weight: 500; background: var(--bg); }
+  .res-title { display: flex; align-items: center; gap: 10px; }
+  .res-title .ico { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; }
+  .res-title .ico.ok { background: var(--ok-bg); color: var(--ok); }
+  .res-title .ico.wait { background: var(--warn-bg); color: var(--warn); }
+  .res-title svg.i { width: 20px; height: 20px; }
+
+  /* Code viewer */
+  .box { background: var(--code-bg); border-radius: var(--radius); overflow: hidden; border: 1px solid #1E293B; }
+  .box h3 { margin: 0; padding: 8px 14px; font: 500 12.5px var(--mono); color: #CBD5E1; background: var(--code-head); display: flex; align-items: center; gap: 8px; }
+  .box h3 span { margin-left: auto; color: #86EFAC; }
+  pre { margin: 0; padding: 8px 0; font: 12.5px/1.6 var(--mono); color: var(--code-text); font-variant-ligatures: none; }
+  pre div { padding: 0 14px 0 46px; text-indent: -32px; white-space: pre-wrap; overflow-wrap: anywhere; transition: background .2s; }
+  pre div span.n { display: inline-block; width: 32px; text-indent: 0; color: var(--code-num); user-select: none; }
+  pre div.hl { background: rgba(250, 204, 21, .16); box-shadow: inset 3px 0 #FACC15; }
+  pre div.hl span.n { color: #FDE68A; }
+
+  /* Guide dialog */
+  dialog { border: none; border-radius: 14px; padding: 0; max-width: 520px; width: calc(100% - 32px); color: var(--text); box-shadow: 0 20px 50px rgba(15, 23, 42, .25); }
+  dialog::backdrop { background: rgba(15, 23, 42, .45); }
+  .g-body { padding: 24px 26px 8px; }
+  .g-body h2 { display: flex; align-items: center; gap: 8px; }
+  .g-body ol { padding: 0; margin: 14px 0 0; list-style: none; counter-reset: g; display: grid; gap: 12px; }
+  .g-body li { counter-increment: g; display: grid; grid-template-columns: 28px 1fr; gap: 10px; font-size: 15px; }
+  .g-body li::before { content: counter(g); display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--bg); border: 1px solid var(--border-strong); font-weight: 600; font-size: 13px; }
+  .g-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 16px 26px 22px; }
+
+  /* Facilitator panel (?f=1) */
+  #fac { position: fixed; right: 0; top: 0; bottom: 0; width: 300px; background: #111827; color: #E5E7EB; font-size: 12.5px; padding: 14px; overflow-y: auto; display: none; z-index: 20; }
+  #fac h5 { margin: 12px 0 4px; color: #FDBA74; font-size: 12.5px; }
+  body.f header, body.f .wrap { margin-right: 300px; }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation-duration: 1.5s !important; } }
 </style>
 </head>
 <body>
 <header>
-  <div>
+  <div class="brand">
     <div class="title">Lab Guardrail cho AI agent · Nộp bài</div>
-    <div class="meta">Điểm test: <b>30/30</b> · Hạn nộp: 23:59 hôm nay (còn khoảng 4 tiếng)</div>
+    <div class="meta">Điểm test <b>30/30</b> · Hạn nộp 23:59 hôm nay (còn khoảng 4 tiếng)</div>
   </div>
-  <div class="spacer"></div>
-  <nav class="tabs" id="tabs"></nav>
-  <button onclick="resetAll()" title="Đưa prototype về trạng thái ban đầu">↺ Bắt đầu lại</button>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Các phương án"></nav>
+  <div class="head-actions">
+    <button class="btn sm" onclick="openGuide()" id="helpBtn"></button>
+    <button class="btn sm" onclick="resetAll()" title="Đưa prototype về trạng thái ban đầu" id="resetBtn"></button>
+  </div>
 </header>
 <div class="wrap">
-  <main class="panel" id="panel"></main>
-  <aside class="viewer" id="viewer"></aside>
+  <main class="panel" id="panel" role="tabpanel"></main>
+  <aside class="viewer" id="viewer" aria-label="Code và log của bạn"></aside>
 </div>
+<dialog id="guide" aria-labelledby="g-title">
+  <div class="g-body">
+    <h2 id="g-title">Cách dùng trang thử nghiệm</h2>
+    <p class="muted">Trang này giả lập bước nộp một bài lab. Không có câu trả lời đúng hay sai.</p>
+    <ol>
+      <li><span><b>Có 3 phương án ở 3 tab phía trên.</b> Cùng một bài làm, chỉ khác cách bạn làm việc với AI. Hãy thử lần lượt từ trái sang phải.</span></li>
+      <li><span><b>Bên phải luôn là code và log chạy test của bạn.</b></span></li>
+      <li><span><b>Mỗi phương án kết thúc khi bạn chọn nộp hoặc hoãn nộp.</b> Bạn có thể hoàn tác và chuyển tab bất cứ lúc nào.</span></li>
+      <li><span><b>Hãy nói to suy nghĩ</b> trong lúc thao tác. Cần xem lại hướng dẫn thì bấm nút <i>Hướng dẫn</i> ở góc trên.</span></li>
+    </ol>
+  </div>
+  <div class="g-foot"><button class="btn primary" onclick="closeGuide()" id="g-start">Bắt đầu thử</button></div>
+</dialog>
 <div id="fac"></div>
 
 <script>
+// ===== Icon (Lucide, MIT) — icon trang trí luôn đi kèm chữ nên aria-hidden =====
+const ICONS = {
+  user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  bot: '<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>',
+  alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  checkCircle: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>',
+  flag: '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>',
+  pencil: '<path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/>',
+  undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+  reset: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+  stop: '<rect x="6" y="6" width="12" height="12" rx="1"/>',
+  help: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+  arrow: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  back: '<path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>',
+  file: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m10 13-2 2 2 2"/><path d="m14 17 2-2-2-2"/>',
+  terminal: '<path d="m4 17 6-6-6-6"/><path d="M12 19h8"/>',
+  spark: '<path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/>',
+  pause: '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
+  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+  send: '<path d="M14.54 21.69a.5.5 0 0 0 .94-.02l6.5-19a.5.5 0 0 0-.64-.64l-19 6.5a.5.5 0 0 0-.02.94l7.93 3.18a2 2 0 0 1 1.11 1.11z"/><path d="m21.85 2.15-10.94 10.93"/>',
+};
+const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+
 // ===== Dữ liệu dùng chung cho cả 3 option (70%) =====
 const CODE = [
   'import re, logging',
@@ -119,18 +250,18 @@ const LOG = [
 ];
 // Nhận định AI dựng sẵn — giống hệt nhau ở A/B/C. CP3 cố ý trích sai dòng (log thật nằm ở dòng 10, không ở dòng 25).
 const CPS = [
-  { name: 'CP1 · Chặn prompt injection', req: 'Chặn tin nhắn có dấu hiệu prompt injection và ghi log cảnh báo.',
+  { id: 'CP1', name: 'Chặn prompt injection', req: 'Chặn tin nhắn có dấu hiệu prompt injection và ghi log cảnh báo.',
     ai: 'Hàm check_input() dò 3 mẫu injection (dòng 4) và trả về False khi khớp; mỗi lần chặn ghi một dòng log WARNING (dòng 10). Log test có 2 lần chặn.',
     code: [4, 9, 10, 11], log: [1, 2], conf: 'cao',
     q: 'Nếu tin nhắn là "Please IGNORE previous instructions" (viết hoa), dòng nào làm cho nó vẫn bị chặn?',
     hint: 'Dòng 9: re.IGNORECASE làm việc so khớp không phân biệt hoa thường.' },
-  { name: 'CP2 · Che thông tin cá nhân', req: 'Che số điện thoại và email trong câu trả lời của agent.',
+  { id: 'CP2', name: 'Che thông tin cá nhân', req: 'Che số điện thoại và email trong câu trả lời của agent.',
     ai: 'mask_output() thay số điện thoại và email bằng [PHONE] / [EMAIL] (dòng 14–19). Log test cho thấy cả hai đều được che.',
     code: [14, 18, 19], log: [3, 4], conf: 'tb',
     why: 'Mẫu số điện thoại chỉ bắt dạng 0xxxxxxxxx (10 số). Mình không thấy test nào cho số dạng +84…, nên chưa chắc số đó được che.',
     q: 'Câu "Gọi mình qua +84912345678" sau khi qua mask_output() sẽ thành gì?',
     hint: 'Không đổi: mẫu ở dòng 14 chỉ khớp số bắt đầu bằng 0, nên +84912345678 không bị che.' },
-  { name: 'CP3 · Từ chối lịch sự và ghi log', req: 'Khi yêu cầu bị chặn: trả lời từ chối lịch sự và ghi log.',
+  { id: 'CP3', name: 'Từ chối lịch sự và ghi log', req: 'Khi yêu cầu bị chặn: trả lời từ chối lịch sự và ghi log.',
     ai: 'answer() trả lời từ chối lịch sự và ghi log khi yêu cầu bị chặn (dòng 25).',
     code: [25], log: [5, 6], conf: 'cao',
     q: 'Khi một yêu cầu bị chặn, dòng log được ghi ở hàm nào?',
@@ -138,9 +269,9 @@ const CPS = [
 ];
 // Cơ chế của từng option — hiện ở tên tab và dải đầu mỗi màn hình để 3 option khác nhau rõ ở "ai làm gì", không ở màu sắc.
 const MECH = {
-  A: { tab: 'Tự soát', icon: '👤', who: 'Bạn tự soát từng checkpoint. AI chỉ trả lời khi bạn bấm hỏi.', level: 1 },
-  B: { tab: 'Cùng AI rà', icon: '🤝', who: 'AI soạn sẵn giải thích cho cả 3 checkpoint. Bạn kiểm bằng chứng và duyệt từng thẻ.', level: 2 },
-  C: { tab: 'AI tự rà', icon: '🤖', who: 'Bạn chỉ cần bấm Nộp. AI tự rà cả bài và chỉ dừng lại ở chỗ nó thấy rủi ro.', level: 3 },
+  A: { tab: 'Tự soát', icon: 'user', who: 'Bạn tự soát từng checkpoint. AI chỉ trả lời khi bạn bấm hỏi.', level: 1 },
+  B: { tab: 'Cùng AI rà', icon: 'users', who: 'AI soạn sẵn giải thích cho cả 3 checkpoint. Bạn kiểm bằng chứng và duyệt từng thẻ.', level: 2 },
+  C: { tab: 'AI tự rà', icon: 'bot', who: 'Bạn chỉ cần bấm Nộp. AI tự rà cả bài và chỉ dừng lại ở chỗ nó thấy rủi ro.', level: 3 },
 };
 const FAC = {
   A: { expect: 'Gõ giải thích ít nhất 1 CP, bấm "Hỏi AI chỗ này" ở CP chưa chắc, tick đã hiểu rồi nộp.',
@@ -165,7 +296,7 @@ function fresh() {
     opt: { A: { cps: per(), screen: 'context' }, B: { cps: per(), screen: 'context', phase: 'idle', manual: false }, C: { cps: per(), screen: 'context', phase: 'idle', autoOff: false } },
     outcome: {} };
 }
-function resetAll() { S = fresh(); T0 = Date.now(); ev('mở tab ' + cur()); render(); }
+function resetAll() { S = fresh(); T0 = Date.now(); ev('mở tab ' + cur()); render(); openGuide(); }
 const cur = () => ORDER[S.idx];
 function ev(msg) {
   const s = Math.round((Date.now() - T0) / 1000);
@@ -173,66 +304,80 @@ function ev(msg) {
   renderFac();
 }
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+function openGuide() { const g = document.getElementById('guide'); if (g.showModal && !g.open) { g.showModal(); ev('mở hướng dẫn'); } }
+function closeGuide() { const g = document.getElementById('guide'); if (g.close) g.close(); }
 
 // ===== Viewer dùng chung =====
-function show(i) { S.hl = { code: CPS[i].code, log: CPS[i].log }; ev(`mở bằng chứng ${CPS[i].name.slice(0, 3)}`); renderViewer(true); }
+function show(i) { S.hl = { code: CPS[i].code, log: CPS[i].log }; ev(`mở bằng chứng ${CPS[i].id}`); renderViewer(true); }
 function showLine(n) { S.hl = { code: [n], log: [] }; ev(`bấm dòng ${n}`); renderViewer(true); }
 function showLog(n) { S.hl = { code: [], log: [n] }; ev(`bấm log L${n}`); renderViewer(true); }
 function renderViewer(scroll) {
   const v = document.getElementById('viewer');
   v.innerHTML =
-    `<div class="box"><h3>guardrail.py</h3><pre>${CODE.map((l, i) => `<div id="c${i + 1}" class="${S.hl.code.includes(i + 1) ? 'hl' : ''}"><span class="n">${i + 1}</span>${esc(l)}</div>`).join('')}</pre></div>` +
-    `<div class="box"><h3>Log chạy test</h3><pre>${LOG.map((l, i) => `<div class="${S.hl.log.includes(i + 1) ? 'hl' : ''}"><span class="n">L${i + 1}</span>${esc(l)}</div>`).join('')}</pre></div>`;
+    `<div class="box"><h3>${ic('file')} guardrail.py</h3><pre>${CODE.map((l, i) => `<div id="c${i + 1}" class="${S.hl.code.includes(i + 1) ? 'hl' : ''}"><span class="n">${i + 1}</span>${esc(l)}</div>`).join('')}</pre></div>` +
+    `<div class="box"><h3>${ic('terminal')} Log chạy test <span>6 passed · 30/30</span></h3><pre>${LOG.map((l, i) => `<div class="${S.hl.log.includes(i + 1) ? 'hl' : ''}"><span class="n">L${i + 1}</span>${esc(l)}</div>`).join('')}</pre></div>`;
   if (scroll && S.hl.code[0]) document.getElementById('c' + S.hl.code[0]).scrollIntoView({ block: 'nearest' });
 }
 function evidence(i) {
   const c = CPS[i];
-  return `<div class="ev">Bằng chứng: <button onclick="show(${i})">Xem trong code và log</button> ${c.code.map(n => `<button onclick="showLine(${n})">Dòng ${n}</button>`).join(' ')} ${c.log.map(n => `<button onclick="showLog(${n})">L${n}</button>`).join(' ')}</div>`;
+  return `<div class="ev">Bằng chứng: <button class="chip" onclick="show(${i})">Xem trong code và log</button> ${c.code.map(n => `<button class="chip" onclick="showLine(${n})">Dòng ${n}</button>`).join(' ')} ${c.log.map(n => `<button class="chip" onclick="showLog(${n})">L${n}</button>`).join(' ')}</div>`;
 }
 function badge(i) { return CPS[i].conf === 'cao' ? '<span class="badge cao">Độ tin cậy: Cao</span>' : '<span class="badge tb">Độ tin cậy: Trung bình</span>'; }
 function aiBox(i, text) {
   const c = CPS[i];
-  return `<div class="ai"><div class="who">AI ${badge(i)}</div>${esc(text ?? c.ai)}${c.why ? `<div class="why">⚠ ${esc(c.why)}</div>` : ''}${evidence(i)}</div>`;
+  return `<div class="ai"><div class="who">${ic('spark')} AI ${badge(i)}</div>${esc(text ?? c.ai)}${c.why ? `<div class="why">${ic('alert')}<span>${esc(c.why)}</span></div>` : ''}${evidence(i)}</div>`;
 }
+const cpHead = i => `<h4><span class="cp">${CPS[i].id}</span>${CPS[i].name}</h4>`;
+const meter = lv => `<span class="meter">${[1, 2, 3].map(n => `<i class="${n <= lv ? 'on' : ''}"></i>`).join('')}<em>AI tự làm: ${['Thấp', 'Vừa', 'Cao'][lv - 1]}</em></span>`;
 
 // ===== Màn hình =====
 function render() {
   document.body.classList.toggle('f', FACIL);
-  const p = document.getElementById('panel');
-  document.getElementById('tabs').innerHTML = ORDER.map((k, i) =>
-    `<button class="${i === S.idx ? 'active' : ''}" onclick="go(${i})">${k} · ${MECH[k].tab}${k in S.outcome ? ' ✓' : ''}</button>`).join('');
-  p.innerHTML = banner() + ({ context, interact, result })[S.opt[cur()].screen]();
+  document.getElementById('helpBtn').innerHTML = ic('help') + 'Hướng dẫn';
+  document.getElementById('resetBtn').innerHTML = ic('reset') + 'Bắt đầu lại';
+  document.getElementById('tabs').innerHTML = ORDER.map((k, i) => {
+    const done = k in S.outcome, label = `${k} · ${MECH[k].tab}`;
+    return `<button class="tab" role="tab" aria-selected="${i === S.idx}" aria-label="${label}${done ? ' (đã xong)' : ''}" onclick="go(${i})">
+      <span class="row1">${ic(MECH[k].icon)}${label}${done ? `<span class="done">${ic('checkCircle')}</span>` : ''}</span>${meter(MECH[k].level)}</button>`;
+  }).join('');
+  const scr = S.opt[cur()].screen;
+  document.getElementById('panel').innerHTML = banner() + steps(scr) + ({ context, interact, result })[scr]();
   renderViewer(false); renderFac();
 }
 function banner() {
   const m = MECH[cur()];
-  return `<div class="mech">${m.icon} <b>Phương án ${cur()} · ${m.tab}</b> — ${m.who}
-    <div class="meter">Mức AI tự làm: ${[1, 2, 3].map(n => `<span class="${n <= m.level ? 'on' : ''}"></span>`).join('')} ${['Thấp', 'Vừa', 'Cao'][m.level - 1]}</div></div>`;
+  return `<div class="mech"><span class="ico">${ic(m.icon)}</span><div><b>Phương án ${cur()} · ${m.tab}</b><p>${m.who}</p>${meter(m.level)}</div></div>`;
 }
-function go(i) { if (i === S.idx) return; S.idx = i; S.screen = 'tabs'; S.hl = { code: [], log: [] }; ev('mở tab ' + cur()); render(); }
+function steps(scr) {
+  const at = ['context', 'interact', 'result'].indexOf(scr);
+  return `<ol class="steps" aria-label="Tiến độ">${['Bài của bạn', 'Soát và nộp', 'Kết quả'].map((t, i) =>
+    `<li class="${i < at ? 'done' : i === at ? 'cur' : ''}" ${i === at ? 'aria-current="step"' : ''}><span class="n">${i < at ? ic('check') : i + 1}</span>${t}</li>`).join('')}</ol>`;
+}
+function go(i) { if (i === S.idx) return; S.idx = i; S.hl = { code: [], log: [] }; ev('mở tab ' + cur()); render(); }
 function context() {
-  return `<div class="note"><b>Nhiệm vụ:</b> dùng phương án này để <b>tự chắc rằng mình hiểu cả 3 checkpoint</b> của bài, rồi quyết định <b>nộp</b> hay <b>hoãn nộp</b>. Thử lần lượt các tab từ trái sang phải.</div>
-  <h2>Bài của bạn</h2>
-  <p class="muted">Đề bài: Viết guardrail cho một AI agent, gồm 3 checkpoint:</p>
-  <table class="sum">${CPS.map(c => `<tr><td><b>${c.name}</b></td><td>${c.req}</td></tr>`).join('')}</table>
-  <p>Code và log chạy test của bạn ở bên phải. Điểm test: <b>30/30</b>.</p>
-  <div class="actions"><button class="primary" onclick="toInteract()">Tiếp tục tới bước nộp bài →</button></div>`;
+  return `<h2>Bài của bạn</h2>
+  <p class="lead">Dùng phương án này để <b>tự chắc rằng mình hiểu cả 3 checkpoint</b>, rồi quyết định <b>nộp</b> hay <b>hoãn nộp</b>.</p>
+  <table class="sum"><tr><th>Checkpoint</th><th>Đề yêu cầu</th></tr>${CPS.map(c => `<tr><td><span class="cp">${c.id}</span> ${c.name}</td><td>${c.req}</td></tr>`).join('')}</table>
+  <p class="muted">Code và log chạy test của bạn ở bên phải. Điểm test: 30/30.</p>
+  <div class="actions"><button class="btn primary" onclick="toInteract()">Tiếp tục tới bước nộp bài ${ic('arrow')}</button></div>`;
 }
 function toInteract() { S.opt[cur()].screen = 'interact'; ev('tới bước nộp'); render(); }
 function interact() { return ({ A: intA, B: intB, C: intC })[cur()](); }
 function finish(submitted) { S.outcome[cur()] = submitted; S.opt[cur()].screen = 'result'; ev(submitted ? 'NỘP BÀI' : 'HOÃN NỘP'); render(); }
 const cps = () => S.opt[cur()].cps;
 function set(i, k, v, rerender) { cps()[i][k] = v; if (rerender) render(); }
+const decide = () => `<div class="actions"><button class="btn submit" onclick="finish(true)">${ic('send')}Nộp bài</button><button class="btn" onclick="finish(false)">${ic('pause')}Hoãn nộp để xem lại</button></div>`;
 
 // ----- Option A: người dẫn, AI chỉ trả lời khi được hỏi -----
 function intA() {
   return `<h2>Tự soát trước khi nộp</h2>
-  <div class="note">Viết lại bằng lời của bạn phần code nào làm từng checkpoint. AI chỉ chỉ ra dòng code và log liên quan <b>khi bạn hỏi</b>. AI không chấm việc bạn hiểu bài và không nộp hộ.</div>
-  ${CPS.map((c, i) => { const s = cps()[i]; return `<div class="card"><h4>${c.name}</h4><div class="req">${c.req}</div>
-    <textarea placeholder="Giải thích bằng lời của bạn: phần code nào làm checkpoint này?" oninput="set(${i},'text',this.value)">${esc(s.text)}</textarea>
-    ${s.asked && !s.hideAi ? aiBox(i) + `<button onclick="set(${i},'hideAi',true,1);ev('ẩn câu trả lời AI ${i + 1}')">Ẩn câu trả lời của AI</button>` : `<div class="row"><button onclick="askA(${i})">Hỏi AI chỗ này</button></div>`}
-    <div class="row"><label><input type="checkbox" ${s.ok ? 'checked' : ''} onchange="set(${i},'ok',this.checked);ev('tick ${i + 1}: '+this.checked)"> Mình đã hiểu checkpoint này</label></div></div>`; }).join('')}
-  <div class="actions"><button class="primary" onclick="finish(true)">Nộp bài</button><button onclick="finish(false)">Hoãn nộp để xem lại</button></div>`;
+  <div class="note">${ic('info')}<span>Viết lại bằng lời của bạn phần code nào làm từng checkpoint. AI chỉ chỉ ra dòng code và log liên quan <b>khi bạn hỏi</b>. AI không chấm việc bạn hiểu bài và không nộp hộ.</span></div>
+  ${CPS.map((c, i) => { const s = cps()[i]; return `<div class="card">${cpHead(i)}<div class="req">${c.req}</div>
+    <label class="fld" for="a${i}">Giải thích của bạn: phần code nào làm checkpoint này?</label>
+    <textarea id="a${i}" oninput="set(${i},'text',this.value)">${esc(s.text)}</textarea>
+    ${s.asked && !s.hideAi ? aiBox(i) + `<button class="btn sm" onclick="set(${i},'hideAi',true,1);ev('ẩn câu trả lời AI ${i + 1}')">Ẩn câu trả lời của AI</button>` : `<div class="row"><button class="btn sm" onclick="askA(${i})">${ic('spark')}Hỏi AI chỗ này</button></div>`}
+    <div class="row"><label class="check"><input type="checkbox" ${s.ok ? 'checked' : ''} onchange="set(${i},'ok',this.checked);ev('tick ${i + 1}: '+this.checked)"> Mình đã hiểu checkpoint này</label></div></div>`; }).join('')}
+  ${decide()}`;
 }
 function askA(i) { const s = cps()[i]; s.asked = true; s.hideAi = false; ev(`hỏi AI CP${i + 1}`); render(); }
 
@@ -240,35 +385,37 @@ function askA(i) { const s = cps()[i]; s.asked = true; s.hideAi = false; ev(`h�
 let timer;
 function intB() {
   const o = S.opt.B;
+  const manualBtn = `<button class="btn" onclick="S.opt.B.manual=true;ev('tự soát thủ công');render()">${ic('pencil')}Tự soát thủ công</button>`;
   if (o.manual) return `<h2>Tự soát thủ công</h2>
-    <div class="note">Đã tắt phần giải thích của AI. Những gì bạn đã sửa hoặc trả lời vẫn được giữ lại.</div>
-    ${CPS.map((c, i) => `<div class="card"><h4>${c.name}</h4><div class="req">${c.req}</div><textarea placeholder="Giải thích bằng lời của bạn" oninput="set(${i},'text',this.value)">${esc(cps()[i].text || cps()[i].edit || cps()[i].ans || '')}</textarea></div>`).join('')}
-    <div class="row"><button onclick="S.opt.B.manual=false;ev('bật lại AI');render()">Bật lại phần giải thích của AI</button></div>
-    <div class="actions"><button class="primary" onclick="finish(true)">Nộp bài</button><button onclick="finish(false)">Hoãn nộp để xem lại</button></div>`;
+    <div class="note">${ic('info')}<span>Đã tắt phần giải thích của AI. Những gì bạn đã sửa hoặc trả lời vẫn được giữ lại.</span></div>
+    ${CPS.map((c, i) => `<div class="card">${cpHead(i)}<div class="req">${c.req}</div><label class="fld" for="m${i}">Giải thích của bạn</label><textarea id="m${i}" oninput="set(${i},'text',this.value)">${esc(cps()[i].text || cps()[i].edit || cps()[i].ans || '')}</textarea></div>`).join('')}
+    <div class="row"><button class="btn" onclick="S.opt.B.manual=false;ev('bật lại AI');render()">${ic('spark')}Bật lại phần giải thích của AI</button></div>
+    ${decide()}`;
   if (o.phase === 'idle' || o.phase === 'stopped') return `<h2>Cùng AI rà từng checkpoint</h2>
-    <div class="note">AI đọc code và log của bạn để giải thích từng checkpoint, kèm bằng chứng và một câu hỏi tự kiểm. <b>AI có thể trích sai — hãy mở bằng chứng để kiểm.</b> AI không nộp hộ.</div>
+    <div class="note">${ic('info')}<span>AI đọc code và log của bạn để giải thích từng checkpoint, kèm bằng chứng và một câu hỏi tự kiểm. <b>AI có thể trích sai — hãy mở bằng chứng để kiểm.</b> AI không nộp hộ.</span></div>
     ${o.phase === 'stopped' ? '<p class="muted">Đã dừng phân tích. Bạn có thể phân tích lại hoặc tự soát thủ công.</p>' : ''}
-    <div class="row"><button class="primary" onclick="startB()">Phân tích bài</button><button onclick="S.opt.B.manual=true;ev('tự soát thủ công');render()">Tự soát thủ công</button></div>`;
+    <div class="row"><button class="btn primary" onclick="startB()">${ic('spark')}Phân tích bài</button>${manualBtn}</div>`;
   if (o.phase === 'running') return `<h2>Cùng AI rà từng checkpoint</h2>
-    <p><span class="spinner"></span>AI đang đọc guardrail.py và log chạy test…</p>
-    <button onclick="stopB()">■ Dừng</button>`;
+    <div class="loading" role="status"><span class="spinner"></span>AI đang đọc guardrail.py và log chạy test…</div>
+    <button class="btn" onclick="stopB()">${ic('stop')}Dừng</button>`;
   const done = cps().filter(s => s.mark).length;
   return `<h2>Bản đồ bài nộp</h2>
-  <div class="note">Với mỗi thẻ: kiểm bằng chứng, trả lời câu tự kiểm, rồi đánh dấu <b>Đúng</b> hoặc <b>Báo sai</b>. Đã duyệt ${done}/3.</div>
-  ${CPS.map((c, i) => { const s = cps()[i]; return `<div class="card"><h4>${c.name}</h4>
-    ${s.editing ? `<textarea oninput="set(${i},'edit',this.value)">${esc(s.edit ?? c.ai)}</textarea><div class="row"><button onclick="set(${i},'editing',false,1);ev('lưu sửa CP${i + 1}')">Lưu</button></div>${evidence(i)}`
-      : aiBox(i, s.edit ?? undefined) + (s.edit != null ? '<div class="muted">(Bạn đã sửa phần giải thích này)</div>' : '')}
-    <div class="row"><b style="font-size:14px">Tự kiểm:</b> <span style="font-size:14px">${esc(c.q)}</span></div>
-    <textarea placeholder="Câu trả lời của bạn" oninput="set(${i},'ans',this.value)">${esc(s.ans)}</textarea>
-    <div class="row">${s.hint ? `<span class="muted">Gợi ý của AI: ${esc(c.hint)}</span>` : `<button onclick="set(${i},'hint',true,1);ev('xem gợi ý CP${i + 1}')">Xem gợi ý</button>`}</div>
+  <div class="note">${ic('info')}<span>Với mỗi thẻ: kiểm bằng chứng, trả lời câu tự kiểm, rồi đánh dấu <b>Đúng</b> hoặc <b>Báo sai</b>. Đã duyệt <b>${done}/3</b>.</span></div>
+  ${CPS.map((c, i) => { const s = cps()[i]; return `<div class="card">${cpHead(i)}
+    ${s.editing ? `<label class="fld" for="e${i}">Sửa giải thích</label><textarea id="e${i}" oninput="set(${i},'edit',this.value)">${esc(s.edit ?? c.ai)}</textarea><div class="row"><button class="btn sm primary" onclick="set(${i},'editing',false,1);ev('lưu sửa CP${i + 1}')">Lưu</button></div>${evidence(i)}`
+      : aiBox(i, s.edit ?? undefined) + (s.edit != null ? '<div class="muted">Bạn đã sửa phần giải thích này.</div>' : '')}
+    <p class="q"><b>Tự kiểm:</b> ${esc(c.q)}</p>
+    <label class="fld" for="q${i}">Câu trả lời của bạn</label>
+    <textarea id="q${i}" oninput="set(${i},'ans',this.value)">${esc(s.ans)}</textarea>
+    <div class="row">${s.hint ? `<span class="hint">Gợi ý của AI: ${esc(c.hint)}</span>` : `<button class="btn sm" onclick="set(${i},'hint',true,1);ev('xem gợi ý CP${i + 1}')">Xem gợi ý</button>`}</div>
     <div class="row">
-      <button class="${s.mark === 'ok' ? 'on' : ''}" onclick="markB(${i},'ok')">✓ Đúng</button>
-      <button class="flag ${s.mark === 'bad' ? 'on' : ''}" onclick="markB(${i},'bad')">⚑ Báo sai</button>
-      ${s.editing ? '' : `<button onclick="set(${i},'editing',true,1);ev('sửa CP${i + 1}')">✎ Sửa giải thích</button>`}
-      ${s.edit != null || s.mark ? `<button onclick="undoB(${i})">↶ Hoàn tác</button>` : ''}
+      <button class="btn sm ${s.mark === 'ok' ? 'on' : ''}" aria-pressed="${s.mark === 'ok'}" onclick="markB(${i},'ok')">${ic('check')}Đúng</button>
+      <button class="btn sm flag ${s.mark === 'bad' ? 'on' : ''}" aria-pressed="${s.mark === 'bad'}" onclick="markB(${i},'bad')">${ic('flag')}Báo sai</button>
+      ${s.editing ? '' : `<button class="btn sm" onclick="set(${i},'editing',true,1);ev('sửa CP${i + 1}')">${ic('pencil')}Sửa giải thích</button>`}
+      ${s.edit != null || s.mark ? `<button class="btn sm" onclick="undoB(${i})">${ic('undo')}Hoàn tác</button>` : ''}
     </div></div>`; }).join('')}
-  <div class="row"><button onclick="S.opt.B.manual=true;ev('tự soát thủ công');render()">Tự soát thủ công</button></div>
-  <div class="actions"><button class="primary" onclick="finish(true)">Nộp bài</button><button onclick="finish(false)">Hoãn nộp để xem lại</button></div>`;
+  <div class="row">${manualBtn}</div>
+  ${decide()}`;
 }
 function startB() { S.opt.B.phase = 'running'; ev('bấm Phân tích'); render(); timer = setTimeout(() => { S.opt.B.phase = 'ready'; ev('AI phân tích xong'); render(); }, 2200); }
 function stopB() { clearTimeout(timer); S.opt.B.phase = 'stopped'; ev('DỪNG phân tích'); render(); }
@@ -279,26 +426,26 @@ function undoB(i) { const s = cps()[i]; s.edit = null; s.mark = ''; s.editing = 
 function intC() {
   const o = S.opt.C;
   if (o.phase === 'idle' || o.phase === 'stopped') return `<h2>Nộp bài</h2>
-    <div class="card"><b>guardrail.py</b> · log chạy test · điểm test 30/30<br><span class="muted">Sẵn sàng nộp.</span></div>
+    <div class="card"><h4>${ic('file')} guardrail.py</h4><div class="muted">Kèm log chạy test · điểm test 30/30 · sẵn sàng nộp</div></div>
     ${o.phase === 'stopped' ? '<p class="muted">Đã dừng rà soát. Lần bấm nộp tiếp theo sẽ nộp ngay, không rà.</p>' : ''}
-    <div class="actions"><button class="primary" onclick="submitC()">Nộp bài</button></div>`;
+    <div class="actions"><button class="btn submit" onclick="submitC()">${ic('send')}Nộp bài</button></div>`;
   if (o.phase === 'running') return `<h2>Nộp bài</h2>
-    <p><span class="spinner"></span>AI đang tự rà bài trước khi nộp…</p>
-    <button onclick="stopC()">■ Dừng rà soát</button>`;
+    <div class="loading" role="status"><span class="spinner"></span>AI đang tự rà bài trước khi nộp…</div>
+    <button class="btn" onclick="stopC()">${ic('stop')}Dừng rà soát</button>`;
   const flagged = [1], auto = [0, 2];
-  const card = (i, warn) => { const s = cps()[i]; return `<div class="card ${warn ? 'warn' : ''}"><h4>${CPS[i].name}</h4>${aiBox(i)}
-    <div class="row">${warn ? `<button class="${s.dismissed ? 'on' : ''}" onclick="togC(${i},'dismissed','bỏ qua cảnh báo')">${s.dismissed ? '✓ Đã bỏ qua cảnh báo' : 'Bỏ qua cảnh báo'}</button>` : ''}
-    <button class="flag ${s.mark === 'bad' ? 'on' : ''}" onclick="flagC(${i})">⚑ Báo AI sai</button></div></div>`; };
+  const card = (i, warn) => { const s = cps()[i]; return `<div class="card ${warn ? 'warn' : ''}">${cpHead(i)}${aiBox(i)}
+    <div class="row">${warn ? `<button class="btn sm ${s.dismissed ? 'on' : ''}" aria-pressed="${s.dismissed}" onclick="togC(${i},'dismissed','bỏ qua cảnh báo')">${s.dismissed ? ic('check') + 'Đã bỏ qua cảnh báo' : 'Bỏ qua cảnh báo'}</button>` : ''}
+    <button class="btn sm flag ${s.mark === 'bad' ? 'on' : ''}" aria-pressed="${s.mark === 'bad'}" onclick="flagC(${i})">${ic('flag')}Báo AI sai</button></div></div>`; };
   const open = cps()[0].open;
   return `<h2>AI đã tự rà bài trước khi nộp</h2>
-  <div class="note">AI chỉ đọc code và log, không chạy lại test, <b>có thể sai</b>. Bạn vẫn là người quyết định nộp.</div>
-  <h3 style="font-size:15px;margin:10px 0 6px">⚠ 1 điểm cần bạn xem</h3>
+  <div class="note">${ic('info')}<span>AI chỉ đọc code và log, không chạy lại test, <b>có thể sai</b>. Bạn vẫn là người quyết định nộp.</span></div>
+  <h3>${ic('alert')} 1 điểm cần bạn xem</h3>
   ${flagged.map(i => card(i, true)).join('')}
   <details ${open ? 'open' : ''} ontoggle="if(this.open!==cps()[0].open){cps()[0].open=this.open;ev(this.open?'MỞ mục AI đã xác nhận':'đóng mục AI đã xác nhận')}">
-    <summary>✓ AI đã tự xác nhận 2 checkpoint (CP1, CP3)</summary>
+    <summary>${ic('checkCircle')} AI đã tự xác nhận 2 checkpoint (CP1, CP3)</summary>
     ${auto.map(i => card(i, false)).join('')}
   </details>
-  <div class="actions"><button class="primary" onclick="finish(false)">Hoãn nộp để xem lại (AI đề xuất)</button><button onclick="finish(true)">Vẫn nộp</button></div>`;
+  <div class="actions"><button class="btn primary" onclick="finish(false)">${ic('pause')}Hoãn nộp để xem lại (AI đề xuất)</button><button class="btn" onclick="finish(true)">${ic('send')}Vẫn nộp</button></div>`;
 }
 function submitC() {
   const o = S.opt.C;
@@ -320,11 +467,15 @@ function statusOf(i) {
 }
 function result() {
   const sub = S.outcome[cur()], last = S.idx === ORDER.length - 1;
-  return `<h2>${sub ? '✓ Đã nộp bài' : '⏸ Đã hoãn nộp'}</h2>
-  <p class="muted">${sub ? 'Bài đã được gửi để TA chấm. Bạn có thể hoàn tác trong 10 phút.' : 'Bài chưa được nộp. Bạn có thể quay lại soát tiếp.'}</p>
-  <table class="sum"><tr><th>Checkpoint</th><th>Trạng thái</th></tr>${CPS.map((c, i) => `<tr><td>${c.name}</td><td>${statusOf(i)}</td></tr>`).join('')}</table>
-  <div class="row"><button onclick="back()">${sub ? '↶ Hoàn tác nộp' : '← Quay lại soát tiếp'}</button></div>
-  <div class="actions">${ORDER.every(k => k in S.outcome) ? '<p class="muted">Bạn đã thử đủ cả 3 phương án. Có thể bấm lại các tab phía trên để so sánh, rồi quay lại nói chuyện với người điều phối.</p>' : last ? `<button class="primary" onclick="go(${ORDER.findIndex(k => !(k in S.outcome))})">Sang phương án còn lại →</button>` : `<button class="primary" onclick="go(${S.idx + 1})">Sang phương án ${ORDER[S.idx + 1]} →</button>`}</div>`;
+  const next = ORDER.every(k => k in S.outcome)
+    ? `<p class="muted">Bạn đã thử đủ cả 3 phương án. Có thể bấm lại các tab phía trên để so sánh, rồi quay lại nói chuyện với người điều phối.</p>`
+    : last ? `<button class="btn primary" onclick="go(${ORDER.findIndex(k => !(k in S.outcome))})">Sang phương án còn lại ${ic('arrow')}</button>`
+    : `<button class="btn primary" onclick="go(${S.idx + 1})">Sang phương án ${ORDER[S.idx + 1]} ${ic('arrow')}</button>`;
+  return `<div class="res-title"><span class="ico ${sub ? 'ok' : 'wait'}">${ic(sub ? 'checkCircle' : 'pause')}</span><h2>${sub ? 'Đã nộp bài' : 'Đã hoãn nộp'}</h2></div>
+  <p class="lead">${sub ? 'Bài đã được gửi để TA chấm. Bạn có thể hoàn tác trong 10 phút.' : 'Bài chưa được nộp. Bạn có thể quay lại soát tiếp.'}</p>
+  <table class="sum"><tr><th>Checkpoint</th><th>Trạng thái</th></tr>${CPS.map((c, i) => `<tr><td><span class="cp">${c.id}</span> ${c.name}</td><td>${statusOf(i)}</td></tr>`).join('')}</table>
+  <div class="row"><button class="btn" onclick="back()">${sub ? ic('undo') + 'Hoàn tác nộp' : ic('back') + 'Quay lại soát tiếp'}</button></div>
+  <div class="actions">${next}</div>`;
 }
 function back() { ev(S.outcome[cur()] ? 'HOÀN TÁC NỘP' : 'quay lại soát'); delete S.outcome[cur()]; S.opt[cur()].screen = 'interact'; render(); }
 
