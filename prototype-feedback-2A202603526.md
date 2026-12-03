@@ -17,7 +17,7 @@
 | **First Action** — bấm / nhìn vào đâu đầu tiên                                                                | Tìm phần hỗ trợ của AI; chưa ghi rõ nút đầu tiên                                                 | Tìm phần gợi ý của AI; nút gợi ý từ AI                 | Tìm chức năng để AI tự rà; chưa ghi rõ nút đầu tiên                                                     |
 | **Hesitation / Misunderstanding** — chỗ dừng > 3 giây, hiểu sai                                               | Không ghi nhận hiểu nhầm                                                                         | Không ghi nhận hiểu nhầm                               | Không ghi nhận hiểu nhầm                                                                                |
 | **Evidence Checking** — có bấm "Xem trong code và log" / "Dòng …" không? Có thấy CP3 trích sai dòng 25 không? | Chưa ghi nhận việc mở bằng chứng hay phát hiện lỗi CP3                                           | Chưa ghi nhận việc mở bằng chứng hay phát hiện lỗi CP3 | P2 không mở mục “AI đã tự xác nhận”; chưa ghi nhận việc kiểm bằng chứng hay phát hiện lỗi dòng 25 ở CP3 |
-| **Control & Recovery** — dùng nút nào (Sửa / Báo sai / Hoàn tác / Dừng / Hoãn / Hoàn tác nộp)                 | Ghi chú chung: có dùng Báo sai, Dừng và Hoãn khi thấy cảnh báo; nút hoãn nộp                     | Dùng nút hoãn nộp bài                                  | Dùng nút hoãn nộp bài bài                                                                               |
+| **Control & Recovery** — dùng nút nào (Sửa / Báo sai / Hoàn tác / Dừng / Hoãn / Hoàn tác nộp)                 | Ghi chú chung: có dùng Báo sai, Dừng và Hoãn khi thấy cảnh báo; nút hoãn nộp                     | Dùng nút hoãn nộp bài                                  | Dùng nút hoãn nộp bài                                                                                   |
 | **Help Needed** — số lần hỏi facilitator, câu hỏi nguyên văn                                                  | Tự tìm hiểu và tự bấm; chưa ghi số lần hỏi                                                       | Tự tìm hiểu và tự bấm; không có số lần hỏi             | Tự tìm hiểu và tự bấm; không có số lần hỏi                                                              |
 | **Nộp hay hoãn**                                                                                              | Nộp nếu không thấy lỗi, hoãn khi AI cảnh báo; chưa ghi quyết định cụ thể ở A | Hoãn nộp bài nếu thấy thông báo có lỗi                         | Hoãn nộp bài nếu thấy thông báo có lỗi                                                                          |
 
@@ -34,7 +34,7 @@
 **OBSERVED (chỉ hành vi và lời nguyên văn):**
 
 - P2 chủ động tìm chức năng hỗ trợ của AI ở cả 3 option.
-- P2 sử dụng nút hoãn nộp ở Option B và nút sửa bài ở Option C.
+- P2 sử dụng nút hoãn nộp ở Option B và Option C.
 - P2 không mở mục "AI đã tự xác nhận" ở Option C.
 - P2 chọn Option C vì thấy tiện lợi, tiết kiệm thời gian và đánh giá độ chính xác cao.
 - P2 muốn AI kiểm tra sai sót nhưng vẫn muốn tự quyết định nộp hoặc hoãn bài.
