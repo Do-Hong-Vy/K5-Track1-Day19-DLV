@@ -34,7 +34,7 @@ Cả 3 dùng chung bối cảnh, code/log mẫu và nhận định AI dựng s�
 
 **Tạ Tiến Dũng · 2A202603526 · Option B** — Phụ trách option B và điều phối phiên thử với P2 theo thứ tự B → C → A; ghi lại hành vi và phản hồi của P2 để nhóm dùng khi tổng hợp. 
 
-**Nguyễn Thị Khánh Linh · 2A202603845 · Option C** — …
+**Nguyễn Thị Khánh Linh · 2A202603845 · Option C** — Được phân công Option C và điều phối P3 theo thứ tự `C → A → B`. Theo [AI Support Log](ai-support-log.md), phần chuẩn bị có sử dụng Antigravity để đọc repo, kiểm tra luồng và đối chiếu code A/B/C với design sheet. Trọng tâm cần rà ở Decision Table của C là AI tự rà và tự xác nhận checkpoint tin cao (**Act**), hỏi người dùng trước quyết định nộp (**Ask**), không tự nộp hoặc sửa code (**Don't Act**); kiểm tra khả năng mở lại CP tự xác nhận, báo AI sai và hoãn nộp. **Đây là bản nháp AI hỗ trợ tổng hợp phân công và log chuẩn bị; chưa xác nhận Linh đã trực tiếp sửa Decision Table, bấm thử giao diện hoặc hỗ trợ đồng đội những việc nào. Linh cần bổ sung công việc thực tế và tự viết lại đoạn đóng góp. Phiếu P3 hiện là mẫu giả lập, chưa xác nhận đã điều phối phiên thật.**
 
 ## 5. Dữ liệu kiểm thử & Bài học
 
@@ -42,16 +42,16 @@ Cả 3 dùng chung bối cảnh, code/log mẫu và nhận định AI dựng s�
 | ----- | -------------------- | ------ | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1     | Vỹ → P1              | A→B→C  | [prototype-feedback-2A202604107.md](prototype-feedback-2A202604107.md) | P1 mở bằng chứng ở cả A, B, C và phát hiện CP3 trích sai dòng 25 ở cả 3 (ở C phải tự mở mục "AI đã tự xác nhận"). Hoãn nộp ở cả 3 option. Chọn **B** vì có link nhảy tới code/log và câu Tự kiểm; không chọn C vì AI "giấu bớt checkpoint". Gãy tương tác: thanh nút đè nội dung (bấm nhầm), Báo sai không có ô lý do, Hoàn tác ở B xóa phần tự sửa. |
 | 2     | Dũng → P2            | B→C→A  | [prototype-feedback-2A202603526.md](prototype-feedback-2A202603526.md) | P2 chọn C vì thấy tiện, tiết kiệm thời gian và đánh giá độ chính xác cao; P2 muốn AI rà lỗi nhưng tự quyết định nộp hoặc hoãn. Ở C, P2 không mở mục “AI đã tự xác nhận”; chưa ghi nhận P2 kiểm bằng chứng hay phát hiện lỗi trích dòng ở CP3.                                                                                                        |
-| 3     | Linh → P3            | C→A→B  | [prototype-feedback-2A202603845.md](prototype-feedback-2A202603845.md) | …                                                                                                                                                                                                                                                                                                                                                    |
+| 3 (dự kiến) | Linh → P3 | C→A→B | [prototype-feedback-2A202603845.md](prototype-feedback-2A202603845.md) | **Chưa có dữ liệu phiên thật.** Mẫu AI giả lập: ở C chỉ xem CP2 và hoãn, tới A mới phát hiện CP3 sai dòng, sau đó chọn B vì muốn AI soạn nhưng tự kiểm từng checkpoint. Đây là ví dụ cách ghi, không phải kết quả P3 và không tính là phiên đã hoàn thành. |
 
 Bảng tổng hợp 3 phiên: [group-feedback-synthesis.md](group-feedback-synthesis.md)
 
-- **Next Change:** …
-- **Still Unproven:** …
+- **Next Change — một đề xuất nháp, chưa chốt nhóm:** Cho Option C hiển thị sẵn bản tóm tắt CP1/CP3 cùng liên kết bằng chứng thay vì mặc định thu gọn toàn bộ checkpoint AI tự xác nhận. Căn cứ hiện có là P1 phải tự mở mục thu gọn để phát hiện CP3, còn P2 không mở mục này; cần bổ sung phiên P3 thật trước khi chốt.
+- **Still Unproven:** Chưa có dữ liệu P3 thật; chưa biết thay đổi đề xuất có tăng kiểm bằng chứng mà vẫn giữ lợi thế tốc độ của C không. Chưa tách được ảnh hưởng thứ tự thử, thói quen từng người và áp lực sát hạn; chưa chứng minh mức hiểu bài hoặc tác động lên điểm. Mẫu P3 do AI tạo không được dùng để lấp các khoảng trống bằng chứng này.
 
 ## 6. AI Support Log
 
-Chi tiết: [ai-support-log.md](ai-support-log.md). Vỹ dùng Claude để soạn nháp design sheet, sinh dữ liệu mẫu và viết code prototype + bài test luồng. Dũng dùng Codex để kiểm tra luồng, hỗ trợ ghi phiếu và viết phần README từ dữ liệu phiên P2; xem log để đối chiếu với yêu cầu tự viết của lab. ☐ Linh bổ sung phần của mình.
+Chi tiết: [ai-support-log.md](ai-support-log.md). Vỹ dùng Claude để soạn nháp design sheet, sinh dữ liệu mẫu và viết code prototype + bài test luồng. Dũng dùng Codex để kiểm tra luồng, hỗ trợ ghi phiếu và viết phần README từ dữ liệu phiên P2. Theo log chuẩn bị, Linh dùng Antigravity để đọc repo, kiểm tra luồng, rà code và chuẩn bị điều phối P3. Codex hỗ trợ rà phần còn thiếu, soạn mẫu P3 **giả lập** theo yêu cầu, đối chiếu P1/P2 và cập nhật bản nháp README/tổng hợp. Mẫu P3 không phải dữ liệu tester; phần đóng góp cá nhân và bài học cần Linh tự đối chiếu và tự viết lại theo yêu cầu của lab.
 
 ## Cấu trúc repo
 
@@ -71,10 +71,10 @@ ai-support-log.md                    # nhật ký dùng AI
 
 - [x] Repo đúng tên `K5-Track1-Day19-DLV`
 - [x] TEAM.md đủ họ tên và mã học viên
-- [ ] README đủ 6 mục — còn mục 4, 5 do từng người điền
+- [ ] README đủ 6 mục — phần Linh đang là bản nháp; cần đóng góp và dữ liệu P3 thật
 - [ ] Bật GitHub Pages, mở link prototype bằng tab ẩn danh
 - [x] A/B/C dùng chung bối cảnh, dữ liệu mẫu, nhiệm vụ
 - [ ] 3 phiên thử với P1, P2, P3; mỗi người điền phiếu của mình — Vỹ ✅ · Dũng ✅ · Linh ☐
-- [ ] group-feedback-synthesis.md có Pattern, Next Change, Still Unproven
+- [ ] group-feedback-synthesis.md có tổng hợp đủ dữ liệu thật của 3 phiên và quyết định nhóm — hiện mới có đối chiếu P1/P2, mẫu P3 và đề xuất nháp
 - [ ] ai-support-log.md đủ phần của cả 3 người
 - [ ] Mỗi thành viên dán link `https://github.com/Do-Hong-Vy/K5-Track1-Day19-DLV` vào **Lab Submission**
