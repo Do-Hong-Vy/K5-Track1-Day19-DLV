@@ -32,7 +32,7 @@ Cả 3 dùng chung bối cảnh, code/log mẫu và nhận định AI dựng s�
 
 **Đỗ Hồng Vỹ · 2A202604107 · Option A** — Phụ trách **Option A (Tự soát, hỏi AI khi cần)**, trực tiếp điều phối phiên thử với **P1** (thứ tự `A → B → C`) và ghi nhận kết quả tại [prototype-feedback-2A202604107.md](prototype-feedback-2A202604107.md). Trong bảng quyết định **Human–AI Decision Table**, phụ trách cột Option A theo nguyên tắc **Ask-only** (AI không tự giải thích trước, không chấm hiểu bài, không nộp hộ), giữ phần **Don't Act** và luồng quay lại (`Ẩn câu trả lời`, `Hoàn tác nộp`), đồng thời đưa hai nhu cầu rút ra từ P1 ngày 17 vào thiết kế: **bằng chứng dẫn tới đúng dòng code/log** (chung cho cả 3 option) và **câu hỏi tự kiểm** (đưa vào Option B). Về hỗ trợ đồng đội, dựng bản nháp [three-option-design-sheet.md](three-option-design-sheet.md), tạo dữ liệu mẫu `guardrail.py` + log test (cài sẵn lỗi trích dẫn CP3 ở dòng 25 và độ tin cậy Trung bình ở CP2), viết code [prototype/index.html](prototype/index.html) kèm `prototype/flow-test.js`, sửa các lỗi hiển thị/bấm nhãn `L1`–`L6` khi chạy thử nội bộ và bật GitHub Pages với link chia thứ tự (`?order=ABC`, `BCA`, `CAB`) để Dũng và Linh kiểm thử với P2, P3.
 
-**Tạ Tiến Dũng · 2A202603526 · Option B** — Phụ trách option B và điều phối phiên thử với P2 theo thứ tự B → C → A; ghi lại hành vi và phản hồi của P2 để nhóm dùng khi tổng hợp. [Bổ sung đóng góp cụ thể vào Decision Table và việc hỗ trợ đồng đội, nếu có.]
+**Tạ Tiến Dũng · 2A202603526 · Option B** — Phụ trách option B và điều phối phiên thử với P2 theo thứ tự B → C → A; ghi lại hành vi và phản hồi của P2 để nhóm dùng khi tổng hợp. 
 
 **Nguyễn Thị Khánh Linh · 2A202603845 · Option C** — …
 
@@ -51,7 +51,7 @@ Bảng tổng hợp 3 phiên: [group-feedback-synthesis.md](group-feedback-synth
 
 ## 6. AI Support Log
 
-Chi tiết: [ai-support-log.md](ai-support-log.md). Tóm tắt: Vỹ dùng Claude để soạn nháp design sheet, sinh dữ liệu mẫu và viết code prototype + bài test luồng. Phiếu feedback, bảng tổng hợp, đóng góp cá nhân và bài học do từng thành viên tự viết. ☐ Dũng, Linh bổ sung phần của mình.
+Chi tiết: [ai-support-log.md](ai-support-log.md). Vỹ dùng Claude để soạn nháp design sheet, sinh dữ liệu mẫu và viết code prototype + bài test luồng. Dũng dùng Codex để kiểm tra luồng, hỗ trợ ghi phiếu và viết phần README từ dữ liệu phiên P2; xem log để đối chiếu với yêu cầu tự viết của lab. ☐ Linh bổ sung phần của mình.
 
 ## Cấu trúc repo
 

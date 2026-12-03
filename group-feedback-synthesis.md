@@ -8,12 +8,12 @@
 
 | Nội dung | Feedback 1 (P1 · Vỹ · ABC) | Feedback 2 (P2 · Dũng · BCA) | Feedback 3 (P3 · Linh · CAB) | Pattern / Điểm đối lập |
 | --- | --- | --- | --- | --- |
-| **First Action** | A: đọc hướng dẫn, bấm `Tiếp tục`, liếc `guardrail.py` · B: chọn `Phân tích bài` trước · C: bấm `Nộp bài` chờ rà (~2s, tổng ~8–9s) | … | … | … |
-| **Major Breakdown** | Thanh nút dưới đè nội dung gây bấm nhầm (A, C); CP2 không cuộn tới dòng 18–19; ở B `Hoàn tác` xóa phần tự sửa và `Báo sai` thiếu ô lý do; ở C thu gọn CP1 & CP3 làm mất tin | … | … | … |
-| **Evidence** — ai phát hiện CP3 trích sai dòng 25, ở option nào | **Có, ở cả 3 option (A, B, C):** bấm `Xem trong code và log` / `Dòng 25`, thấy dòng 25 chỉ `return` (log ở dòng 10 trong `check_input()`). Ở C tự mở mục thu gọn; ở A phát hiện thêm `"2 lần chặn"` vs 3 dòng WARNING | … | … | … |
-| **Control Taken** | A: `Hỏi AI`, `Ẩn câu trả lời`, `Mình đã hiểu`, `Hoãn`, `Hoàn tác nộp` · B: `Xem gợi ý`, `Đúng` (CP1–2), `Báo sai` (CP3), `Sửa giải thích`, `Hoàn tác`, `Tự soát thủ công` · C: mở mục thu gọn, `Bỏ qua cảnh báo`, `Báo AI sai`, `Hoàn tác nộp`, `Hoãn (AI đề xuất)` | … | … | … |
-| **Selected Option** | **Option B** | Option … | Option … | *(không đếm phiếu — ghi vì sao)* |
-| **Key Trade-off** | Chấp nhận đọc nhiều chữ hơn C để có link nhảy tới code/log + câu `Tự kiểm` và giữ quyền tự sửa/tự quyết nộp, thay vì gõ tay cả 3 CP như A hoặc để AI ẩn checkpoint như C | … | … | … |
+| **First Action** | A: đọc hướng dẫn, bấm `Tiếp tục`, liếc `guardrail.py` · B: chọn `Phân tích bài` trước · C: bấm `Nộp bài` chờ rà (~2s, tổng ~8–9s) | Tìm hỗ trợ AI ở A, gợi ý AI ở B và chức năng AI tự rà ở C; chưa ghi rõ nút đầu tiên ở A/C | … | … |
+| **Major Breakdown** | Thanh nút dưới đè nội dung gây bấm nhầm (A, C); CP2 không cuộn tới dòng 18–19; ở B `Hoàn tác` xóa phần tự sửa và `Báo sai` thiếu ô lý do; ở C thu gọn CP1 & CP3 làm mất tin | Không ghi nhận hiểu nhầm; P2 tự tìm hiểu và thao tác | … | … |
+| **Evidence** — ai phát hiện CP3 trích sai dòng 25, ở option nào | **Có, ở cả 3 option (A, B, C):** bấm `Xem trong code và log` / `Dòng 25`, thấy dòng 25 chỉ `return` (log ở dòng 10 trong `check_input()`). Ở C tự mở mục thu gọn; ở A phát hiện thêm `"2 lần chặn"` vs 3 dòng WARNING | C: không mở mục “AI đã tự xác nhận”; chưa ghi nhận việc kiểm bằng chứng hoặc phát hiện lỗi CP3 ở A/B/C | … | … |
+| **Control Taken** | A: `Hỏi AI`, `Ẩn câu trả lời`, `Mình đã hiểu`, `Hoãn`, `Hoàn tác nộp` · B: `Xem gợi ý`, `Đúng` (CP1–2), `Báo sai` (CP3), `Sửa giải thích`, `Hoàn tác`, `Tự soát thủ công` · C: mở mục thu gọn, `Bỏ qua cảnh báo`, `Báo AI sai`, `Hoàn tác nộp`, `Hoãn (AI đề xuất)` | Phiếu ghi hoãn ở B; có ghi “sửa bài” ở C nhưng cần xác nhận tên nút. Ghi chú chung có Báo sai, Dừng và Hoãn, chưa rõ từng option | … | … |
+| **Selected Option** | **Option B** | **Option C** — thấy tiện, tiết kiệm thời gian và đánh giá độ chính xác cao | Option … | *(không đếm phiếu — ghi vì sao)* |
+| **Key Trade-off** | Chấp nhận đọc nhiều chữ hơn C để có link nhảy tới code/log + câu `Tự kiểm` và giữ quyền tự sửa/tự quyết nộp, thay vì gõ tay cả 3 CP như A hoặc để AI ẩn checkpoint như C | Muốn AI kiểm tra sai sót và giữ quyền tự nộp hoặc hoãn; chưa ghi nguyên văn điều sẵn sàng đánh đổi | … | … |
 
 ## Quyết định của nhóm
 
