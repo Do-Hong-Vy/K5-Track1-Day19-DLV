@@ -28,7 +28,7 @@ Mở trực tiếp không cần mạng: nhấp đúp `prototype/index.html`, th�
 
 **Lỗi AI cố ý (giống nhau ở cả 3 option):** CP3 — AI nói "ghi log ở dòng 25", nhưng dòng 25 chỉ trả câu từ chối; log thật ở dòng 10. CP2 — AI tự báo độ tin Trung bình vì số dạng +84 không bị che.
 
-**Tab:** mở link là vào thẳng tab đầu (không có màn chào). 3 tab tên theo cơ chế — **A · Tự soát**, **B · Cùng AI rà**, **C · AI tự rà** — và mỗi màn hình có dải "ai làm gì" + thang *Mức AI tự làm* (Thấp / Vừa / Cao). Các tab nằm trên thanh tiêu đề, xếp theo `?order=` (ví dụ `?order=BCA` → tab B, C, A từ trái sang phải). Mỗi tab giữ trạng thái riêng — chuyển tab không mất dữ liệu; tab đã nộp/hoãn có dấu ✓. Tester nên thử lần lượt từ trái sang phải; nút "Sang phương án …" ở màn kết quả cũng dẫn theo đúng thứ tự.
+**Tab:** mở link hiện hộp hướng dẫn ngắn (*Cách dùng trang thử nghiệm*), bấm **Bắt đầu thử** là vào thẳng tab đầu. 3 tab tên theo cơ chế — **A · Tự soát**, **B · Cùng AI rà**, **C · AI tự rà** — và mỗi màn hình có dải "ai làm gì" + thang *Mức AI tự làm* (Thấp / Vừa / Cao). Các tab nằm trên thanh tiêu đề, xếp theo `?order=` (ví dụ `?order=BCA` → tab B, C, A từ trái sang phải). Mỗi tab giữ trạng thái riêng — chuyển tab không mất dữ liệu; tab đã nộp/hoãn có dấu ✓. Tester nên thử lần lượt từ trái sang phải; nút "Sang phương án …" ở màn kết quả cũng dẫn theo đúng thứ tự.
 
 **Reset:** nút "↺ Bắt đầu lại" ở góc trên, luôn hiển thị.
 

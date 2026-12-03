@@ -51,7 +51,11 @@ Bảng tổng hợp 3 phiên: [group-feedback-synthesis.md](group-feedback-synth
 
 ## 6. AI Support Log
 
-Chi tiết: [ai-support-log.md](ai-support-log.md). Tóm tắt: Vỹ dùng Claude để soạn nháp design sheet, sinh dữ liệu mẫu và viết code prototype + bài test luồng; Dũng dùng Codex để kiểm tra luồng và hỗ trợ ghi chép phiên P2; Linh dùng Antigravity/Codex để rà code A/B/C và hỗ trợ soạn thảo phiếu P3 / bảng tổng hợp. Cả nhóm tự rà soát lại các phiếu, đóng góp cá nhân và chốt quyết định nhóm.
+Chi tiết: [ai-support-log.md](ai-support-log.md).
+
+- **Công cụ & ai dùng:** Vỹ dùng Claude (Claude Code) và Playwright/Chrome; Dũng dùng Codex; Linh dùng Antigravity/Codex.
+- **Khâu AI hỗ trợ hiệu quả:** soạn nháp cấu trúc [three-option-design-sheet.md](three-option-design-sheet.md), sinh bộ dữ liệu mẫu `guardrail.py` + log test, dựng nhanh giao diện 3 tab [prototype/index.html](prototype/index.html) kèm `prototype/flow-test.js`, rà luồng/edge-case qua trình duyệt và hỗ trợ sắp xếp phiếu/bảng tổng hợp.
+- **Điểm sai sót của AI nhóm đã tự tay phát hiện & chỉnh sửa:** sửa lỗi gợi ý CP3 ở B làm lộ đáp án cài sẵn, sửa lỗi nhãn `L1`–`L6` không bấm được, sửa lỗi thanh nút ghim che nội dung và lỗi không cuộn đủ dòng bằng chứng ở CP2 (`f724866`), đính chính lỗi ghi nhầm thao tác của P2 ở Option C (`02053aa`, `8d5f006`), và đối chiếu lại toàn bộ dữ liệu theo bối cảnh ngày 17 + kết quả chạy thực tế trên trang live.
 
 ## Cấu trúc repo
 
