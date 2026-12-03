@@ -8,4 +8,4 @@
 | Tạ Tiến Dũng | 2A202603526 | B | P2 |
 | Nguyễn Thị Khánh Linh | 2A202603845 | C | P3 |
 
-> ☐ Nhóm xác nhận phân công option (mặc định theo thứ tự Thành viên 1/2/3 của đề).
+> ✅ Nhóm xác nhận phân công option theo bảng trên.

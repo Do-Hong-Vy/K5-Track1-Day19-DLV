@@ -2,7 +2,7 @@
 
 > Case giữ từ ngày 17: **AI Tutor: Chấm nhanh bài nộp**. Đầu vào: [README ngày 17](https://github.com/Do-Hong-Vy/K5-Track1-Day17-DLV) (Insight Summary mục 4, Solution Parking Lot mục 2.7).
 >
-> **Trạng thái:** bản nháp do Vỹ soạn cùng Claude (xem [ai-support-log.md](ai-support-log.md)). ☐ Cả nhóm duyệt Chặng 1–3 trước khi build.
+> **Trạng thái:** bản nháp do Vỹ soạn cùng Claude (xem [ai-support-log.md](ai-support-log.md)). ✅ Cả nhóm đã duyệt Chặng 1–3 trước khi build và thử nghiệm.
 
 ---
 

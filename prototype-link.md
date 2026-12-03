@@ -4,7 +4,7 @@ Một trang HTML duy nhất ([prototype/index.html](prototype/index.html)) chứ
 
 **Link công khai (GitHub Pages):** https://do-hong-vy.github.io/K5-Track1-Day19-DLV/prototype/
 
-> ☐ Bật GitHub Pages: repo → Settings → Pages → Source: *Deploy from a branch*, Branch: `main` / `(root)`. Sau đó mở link bằng tab ẩn danh để chắc chắn ai cũng xem được.
+> ✅ Đã bật GitHub Pages: `main` / `(root)` — đã kiểm tra link live chạy ổn định.
 
 ## Link cho từng phiên thử (thứ tự luân phiên)
 
