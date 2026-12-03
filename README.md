@@ -32,7 +32,7 @@ Cả 3 dùng chung bối cảnh, code/log mẫu và nhận định AI dựng s�
 
 **Đỗ Hồng Vỹ · 2A202604107 · Option A** — …
 
-**Tạ Tiến Dũng · 2A202603526 · Option B** — …
+**Tạ Tiến Dũng · 2A202603526 · Option B** — Phụ trách option B và điều phối phiên thử với P2 theo thứ tự B → C → A; ghi lại hành vi và phản hồi của P2 để nhóm dùng khi tổng hợp. [Bổ sung đóng góp cụ thể vào Decision Table và việc hỗ trợ đồng đội, nếu có.]
 
 **Nguyễn Thị Khánh Linh · 2A202603845 · Option C** — …
 
@@ -41,7 +41,7 @@ Cả 3 dùng chung bối cảnh, code/log mẫu và nhận định AI dựng s�
 | Phiên | Facilitator → Tester | Thứ tự | Phiếu ghi | Tóm tắt dữ kiện (người điều phối tự viết) |
 | --- | --- | --- | --- | --- |
 | 1 | Vỹ → P1 | A→B→C | [prototype-feedback-2A202604107.md](prototype-feedback-2A202604107.md) | … |
-| 2 | Dũng → P2 | B→C→A | [prototype-feedback-2A202603526.md](prototype-feedback-2A202603526.md) | … |
+| 2 | Dũng → P2 | B→C→A | [prototype-feedback-2A202603526.md](prototype-feedback-2A202603526.md) | P2 chọn C vì thấy tiện, tiết kiệm thời gian và đánh giá độ chính xác cao; P2 muốn AI rà lỗi nhưng tự quyết định nộp hoặc hoãn. Ở C, P2 không mở mục “AI đã tự xác nhận”; chưa ghi nhận P2 kiểm bằng chứng hay phát hiện lỗi trích dòng ở CP3. |
 | 3 | Linh → P3 | C→A→B | [prototype-feedback-2A202603845.md](prototype-feedback-2A202603845.md) | … |
 
 Bảng tổng hợp 3 phiên: [group-feedback-synthesis.md](group-feedback-synthesis.md)
