@@ -2,18 +2,18 @@
 
 > Cả nhóm điền trong 20 phút sau 3 phiên thử, đặt 3 phiếu cạnh nhau: [Vỹ · P1](prototype-feedback-2A202604107.md) · [Dũng · P2](prototype-feedback-2A202603526.md) · [Linh · P3](prototype-feedback-2A202603845.md). Chỉ dùng dữ kiện có trong 3 phiếu.
 
-> ⚠ **Phiên bản prototype khác nhau giữa các phiên:** P1 test trên bản đầu (commit `e140972`). Trước phiên P2, P3, prototype được sửa 3 lỗi sau lượt thử nội bộ: (1) gợi ý câu tự kiểm CP3 ở option B từng nói thẳng "dòng 25 không ghi log" → lộ lỗi AI cài sẵn, nay chỉ còn "Trong hàm check_input()"; (2) dòng code/log dài bị cắt, nay tự xuống dòng; (3) nhãn L1–L6 nay bấm được. Khi so sánh việc phát hiện lỗi CP3 ở option B, ☐ ghi rõ P1 có bấm "Xem gợi ý" ở CP3 không.
+> ⚠ **Phiên bản prototype giữa các phiên:** P1 test trên bản giao diện mới (3 tab, hộp hướng dẫn, mỗi lúc một checkpoint — commit `e38b821`), theo các chi tiết trong phiếu của Vỹ. Sau phiên P1, sửa **2 lỗi kỹ thuật** P1 gặp trước khi P2, P3 test: (1) thanh nút Nộp / Hoãn ghim ở đáy đè lên nội dung khiến bấm nhầm — nay tách hẳn khỏi vùng cuộn; (2) bấm "Xem trong code và log" không cuộn đủ các dòng bằng chứng (CP2 dòng 18–19) — nay cuộn tới giữa nhóm dòng. **Cơ chế A/B/C không đổi.** Các phát hiện thiết kế khác của P1 (Báo sai không có ô lý do, Hoàn tác ở B xóa phần tự sửa, vẫn nộp được khi chưa tick / đã báo sai) **giữ nguyên** để xem P2, P3 có gặp lại không.
 
 ## Bảng tổng hợp
 
 | Nội dung | Feedback 1 (P1 · Vỹ · ABC) | Feedback 2 (P2 · Dũng · BCA) | Feedback 3 (P3 · Linh · CAB) | Pattern / Điểm đối lập |
 | --- | --- | --- | --- | --- |
-| **First Action** | … | … | … | … |
-| **Major Breakdown** | … | … | … | … |
-| **Evidence** — ai phát hiện CP3 trích sai dòng 25, ở option nào | … | … | … | … |
-| **Control Taken** | … | … | … | … |
-| **Selected Option** | Option … | Option … | Option … | *(không đếm phiếu — ghi vì sao)* |
-| **Key Trade-off** | … | … | … | … |
+| **First Action** | A: đọc hướng dẫn, bấm `Tiếp tục`, liếc `guardrail.py` · B: chọn `Phân tích bài` trước · C: bấm `Nộp bài` chờ rà (~2s, tổng ~8–9s) | … | … | … |
+| **Major Breakdown** | Thanh nút dưới đè nội dung gây bấm nhầm (A, C); CP2 không cuộn tới dòng 18–19; ở B `Hoàn tác` xóa phần tự sửa và `Báo sai` thiếu ô lý do; ở C thu gọn CP1 & CP3 làm mất tin | … | … | … |
+| **Evidence** — ai phát hiện CP3 trích sai dòng 25, ở option nào | **Có, ở cả 3 option (A, B, C):** bấm `Xem trong code và log` / `Dòng 25`, thấy dòng 25 chỉ `return` (log ở dòng 10 trong `check_input()`). Ở C tự mở mục thu gọn; ở A phát hiện thêm `"2 lần chặn"` vs 3 dòng WARNING | … | … | … |
+| **Control Taken** | A: `Hỏi AI`, `Ẩn câu trả lời`, `Mình đã hiểu`, `Hoãn`, `Hoàn tác nộp` · B: `Xem gợi ý`, `Đúng` (CP1–2), `Báo sai` (CP3), `Sửa giải thích`, `Hoàn tác`, `Tự soát thủ công` · C: mở mục thu gọn, `Bỏ qua cảnh báo`, `Báo AI sai`, `Hoàn tác nộp`, `Hoãn (AI đề xuất)` | … | … | … |
+| **Selected Option** | **Option B** | Option … | Option … | *(không đếm phiếu — ghi vì sao)* |
+| **Key Trade-off** | Chấp nhận đọc nhiều chữ hơn C để có link nhảy tới code/log + câu `Tự kiểm` và giữ quyền tự sửa/tự quyết nộp, thay vì gõ tay cả 3 CP như A hoặc để AI ẩn checkpoint như C | … | … | … |
 
 ## Quyết định của nhóm
 

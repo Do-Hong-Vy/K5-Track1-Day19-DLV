@@ -6,7 +6,7 @@ global.location={search:'?order=BCA&f=1'};
 global.setTimeout=(f)=>{global._t=f;return 1};global.clearTimeout=()=>{};
 const html=fs.readFileSync(require('path').join(__dirname,'index.html'),'utf8');eval(html.split('<script>')[1].split('</script>')[0]+';global.T={S:()=>S,go,toInteract,startB,markB,finish,back,submitC,stopC,askA,show,set,undoB}');
 const P=()=>el('panel').innerHTML;
-T.go(0);assert(P().includes('Phương án B · Bài của bạn'));
+assert(P().includes('Phương án B · Cùng AI rà')&&P().includes('Bài của bạn'));// mở link là vào thẳng tab đầu
 T.toInteract();assert(P().includes('Phân tích bài'));
 T.startB();assert(P().includes('Dừng'));_t();assert(P().includes('Bản đồ bài nộp'));
 T.show(2);assert(el('viewer').innerHTML.includes('id="c25" class="hl"'));
@@ -18,6 +18,6 @@ T.finish(false);assert(P().includes('hoãn nộp'.replace('h','H'))||P().include
 T.go(2);T.toInteract();T.askA(1);assert(P().includes('+84'));T.finish(true);
 assert(P().includes('thử đủ cả 3'));
 T.go(0);assert(P().includes('Đã nộp')&&P().includes('Bạn báo AI sai'));// chuyển tab giữ nguyên trạng thái
-assert(el('tabs').innerHTML.includes('Phương án B ✓'));
+assert(el('tabs').innerHTML.includes('B · Cùng AI rà (đã xong)'));
 assert(el('fac').innerHTML.includes('HOÀN TÁC NỘP'));
 console.log('FLOW_OK');

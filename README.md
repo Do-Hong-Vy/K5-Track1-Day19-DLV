@@ -18,11 +18,11 @@ Khi **vừa chạy test đạt điểm cho một bài lab nhiều checkpoint mà
 
 Cả 3 dùng chung bối cảnh, code/log mẫu và nhận định AI dựng sẵn (CP3 cố ý trích sai dòng). Link: [prototype-link.md](prototype-link.md) · https://do-hong-vy.github.io/K5-Track1-Day19-DLV/prototype/
 
-| | Cơ chế | Ai quyết | Link |
-| --- | --- | --- | --- |
-| **A — Tự soát, hỏi AI khi cần** (tự trị thấp) | Học viên tự viết giải thích từng checkpoint; AI chỉ chỉ ra dòng code/log khi được hỏi | Người dẫn mọi bước | [?order=ABC](https://do-hong-vy.github.io/K5-Track1-Day19-DLV/prototype/?order=ABC) |
-| **B — Cùng AI rà từng checkpoint** (trung bình) | AI soạn "bản đồ bài nộp": giải thích + bằng chứng + độ tin cậy + câu tự kiểm; học viên duyệt Đúng / Báo sai / Sửa | AI soạn, người duyệt từng thẻ | [?order=BCA](https://do-hong-vy.github.io/K5-Track1-Day19-DLV/prototype/?order=BCA) |
-| **C — AI tự rà khi bấm nộp** (cao) | Bấm nộp → AI tự rà, tự xác nhận chỗ tin cao, chỉ chặn ở chỗ rủi ro và đề xuất hoãn | AI lọc, người chỉ quyết ở chỗ bị gắn cờ | [?order=CAB](https://do-hong-vy.github.io/K5-Track1-Day19-DLV/prototype/?order=CAB) |
+|                                                 | Cơ chế                                                                                                            | Ai quyết                                | Link                                                                                |
+| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ----------------------------------------------------------------------------------- |
+| **A — Tự soát, hỏi AI khi cần** (tự trị thấp)   | Học viên tự viết giải thích từng checkpoint; AI chỉ chỉ ra dòng code/log khi được hỏi                             | Người dẫn mọi bước                      | [?order=ABC](https://do-hong-vy.github.io/K5-Track1-Day19-DLV/prototype/?order=ABC) |
+| **B — Cùng AI rà từng checkpoint** (trung bình) | AI soạn "bản đồ bài nộp": giải thích + bằng chứng + độ tin cậy + câu tự kiểm; học viên duyệt Đúng / Báo sai / Sửa | AI soạn, người duyệt từng thẻ           | [?order=BCA](https://do-hong-vy.github.io/K5-Track1-Day19-DLV/prototype/?order=BCA) |
+| **C — AI tự rà khi bấm nộp** (cao)              | Bấm nộp → AI tự rà, tự xác nhận chỗ tin cao, chỉ chặn ở chỗ rủi ro và đề xuất hoãn                                | AI lọc, người chỉ quyết ở chỗ bị gắn cờ | [?order=CAB](https://do-hong-vy.github.io/K5-Track1-Day19-DLV/prototype/?order=CAB) |
 
 Ở cả 3 option AI **không** tự nộp, không sửa code, không chấm việc học viên hiểu bài; luôn có Dừng / Hoàn tác / Hoàn tác nộp. Bảng Human–AI Decision Table: [design sheet, Chặng 3](three-option-design-sheet.md#chặng-3--humanai-design-pass).
 
@@ -30,7 +30,7 @@ Cả 3 dùng chung bối cảnh, code/log mẫu và nhận định AI dựng s�
 
 > Mỗi người **tự viết** đoạn của mình (không dùng AI viết thay): option phụ trách, phần đóng góp vào Decision Table, việc hỗ trợ đồng đội.
 
-**Đỗ Hồng Vỹ · 2A202604107 · Option A** — …
+**Đỗ Hồng Vỹ · 2A202604107 · Option A** — Phụ trách **Option A (Tự soát, hỏi AI khi cần)**, trực tiếp điều phối phiên thử với **P1** (thứ tự `A → B → C`) và ghi nhận kết quả tại [prototype-feedback-2A202604107.md](prototype-feedback-2A202604107.md). Trong bảng quyết định **Human–AI Decision Table**, phụ trách cột Option A theo nguyên tắc **Ask-only** (AI không tự giải thích trước, không chấm hiểu bài, không nộp hộ), giữ phần **Don't Act** và luồng quay lại (`Ẩn câu trả lời`, `Hoàn tác nộp`), đồng thời đưa hai nhu cầu rút ra từ P1 ngày 17 vào thiết kế: **bằng chứng dẫn tới đúng dòng code/log** (chung cho cả 3 option) và **câu hỏi tự kiểm** (đưa vào Option B). Về hỗ trợ đồng đội, dựng bản nháp [three-option-design-sheet.md](three-option-design-sheet.md), tạo dữ liệu mẫu `guardrail.py` + log test (cài sẵn lỗi trích dẫn CP3 ở dòng 25 và độ tin cậy Trung bình ở CP2), viết code [prototype/index.html](prototype/index.html) kèm `prototype/flow-test.js`, sửa các lỗi hiển thị/bấm nhãn `L1`–`L6` khi chạy thử nội bộ và bật GitHub Pages với link chia thứ tự (`?order=ABC`, `BCA`, `CAB`) để Dũng và Linh kiểm thử với P2, P3.
 
 **Tạ Tiến Dũng · 2A202603526 · Option B** — Phụ trách option B và điều phối phiên thử với P2 theo thứ tự B → C → A; ghi lại hành vi và phản hồi của P2 để nhóm dùng khi tổng hợp. [Bổ sung đóng góp cụ thể vào Decision Table và việc hỗ trợ đồng đội, nếu có.]
 
@@ -38,11 +38,11 @@ Cả 3 dùng chung bối cảnh, code/log mẫu và nhận định AI dựng s�
 
 ## 5. Dữ liệu kiểm thử & Bài học
 
-| Phiên | Facilitator → Tester | Thứ tự | Phiếu ghi | Tóm tắt dữ kiện (người điều phối tự viết) |
-| --- | --- | --- | --- | --- |
-| 1 | Vỹ → P1 | A→B→C | [prototype-feedback-2A202604107.md](prototype-feedback-2A202604107.md) | … |
-| 2 | Dũng → P2 | B→C→A | [prototype-feedback-2A202603526.md](prototype-feedback-2A202603526.md) | P2 chọn C vì thấy tiện, tiết kiệm thời gian và đánh giá độ chính xác cao; P2 muốn AI rà lỗi nhưng tự quyết định nộp hoặc hoãn. Ở C, P2 không mở mục “AI đã tự xác nhận”; chưa ghi nhận P2 kiểm bằng chứng hay phát hiện lỗi trích dòng ở CP3. |
-| 3 | Linh → P3 | C→A→B | [prototype-feedback-2A202603845.md](prototype-feedback-2A202603845.md) | … |
+| Phiên | Facilitator → Tester | Thứ tự | Phiếu ghi                                                              | Tóm tắt dữ kiện (người điều phối tự viết)                                                                                                                                                                                                                                                                                                            |
+| ----- | -------------------- | ------ | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1     | Vỹ → P1              | A→B→C  | [prototype-feedback-2A202604107.md](prototype-feedback-2A202604107.md) | P1 mở bằng chứng ở cả A, B, C và phát hiện CP3 trích sai dòng 25 ở cả 3 (ở C phải tự mở mục "AI đã tự xác nhận"). Hoãn nộp ở cả 3 option. Chọn **B** vì có link nhảy tới code/log và câu Tự kiểm; không chọn C vì AI "giấu bớt checkpoint". Gãy tương tác: thanh nút đè nội dung (bấm nhầm), Báo sai không có ô lý do, Hoàn tác ở B xóa phần tự sửa. |
+| 2     | Dũng → P2            | B→C→A  | [prototype-feedback-2A202603526.md](prototype-feedback-2A202603526.md) | P2 chọn C vì thấy tiện, tiết kiệm thời gian và đánh giá độ chính xác cao; P2 muốn AI rà lỗi nhưng tự quyết định nộp hoặc hoãn. Ở C, P2 không mở mục “AI đã tự xác nhận”; chưa ghi nhận P2 kiểm bằng chứng hay phát hiện lỗi trích dòng ở CP3.                                                                                                        |
+| 3     | Linh → P3            | C→A→B  | [prototype-feedback-2A202603845.md](prototype-feedback-2A202603845.md) | …                                                                                                                                                                                                                                                                                                                                                    |
 
 Bảng tổng hợp 3 phiên: [group-feedback-synthesis.md](group-feedback-synthesis.md)
 
@@ -74,7 +74,7 @@ ai-support-log.md                    # nhật ký dùng AI
 - [ ] README đủ 6 mục — còn mục 4, 5 do từng người điền
 - [ ] Bật GitHub Pages, mở link prototype bằng tab ẩn danh
 - [x] A/B/C dùng chung bối cảnh, dữ liệu mẫu, nhiệm vụ
-- [ ] 3 phiên thử với P1, P2, P3; mỗi người điền phiếu của mình — Vỹ ☐ · Dũng ☐ · Linh ☐
+- [ ] 3 phiên thử với P1, P2, P3; mỗi người điền phiếu của mình — Vỹ ✅ · Dũng ✅ · Linh ☐
 - [ ] group-feedback-synthesis.md có Pattern, Next Change, Still Unproven
 - [ ] ai-support-log.md đủ phần của cả 3 người
 - [ ] Mỗi thành viên dán link `https://github.com/Do-Hong-Vy/K5-Track1-Day19-DLV` vào **Lab Submission**
